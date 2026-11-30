@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask Rosalie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pull 3 tarot cards and see what they say about your love life. Pay once, no subscription.">
+<link rel="preload" as="image" href="img/crystal-ball.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Karla:wght@400;500;700&display=swap">
+<!--
+  META PIXEL: paste your Pixel base code here (replace YOUR_PIXEL_ID).
+  The funnel calls fbq('track', ...) automatically if fbq exists:
+  ViewContent (quiz start), QuizComplete (custom, quiz done), Lead (email given, before the reveal),
+  InitiateCheckout (checkout click). The checkout opens with the email and name prefilled.
+-->
+<style>
+/* Layout: one narrow candlelit column, like a reader's table seen from above; each funnel step replaces the last. */
+:root{
+  --ink:#0b0716;        /* deep night */
+  --velvet:#1d1236cc;   /* glass surfaces */
+  --velvet-2:#2b1a50;   /* hover / inputs */
+  --gold:#f2c97b;       /* candle gold accent */
+  --gold-soft:#f2c97b33;
+  --rose:#f49ac6;       /* nebula pink */
+  --violet:#9d6bff;     /* nebula violet */
+  --teal:#43d1e0;       /* nebula teal */
+  --glow:linear-gradient(100deg,#ffd98a 0%,#f7a6c9 55%,#c7a2ff 100%);
+  --fg:#f4eef7;         /* main text */
+  --mist:#b9aec8;       /* muted text */
+  --line:#c9a8ff2b;
+  --display:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --body:"Karla", "Segoe UI", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;
+  background:
+    radial-gradient(1100px 700px at 10% -10%, #5a2bb84d, transparent 62%),
+    radial-gradient(900px 650px at 105% 25%, #b13f9a3a, transparent 62%),
+    radial-gradient(800px 700px at -10% 95%, #1f8fc926, transparent 62%),
+    radial-gradient(700px 500px at 80% 110%, #f2c97b22, transparent 60%),
+    var(--ink);
+  background-attachment:fixed;
+}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px 18px}
+.logo{font-family:var(--display);font-size:1.5rem;font-weight:600;letter-spacing:.02em;color:var(--fg)}
+.logo i{font-style:italic;background:var(--glow);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem, 9vw, 3.2rem)}
+h1 em{font-style:italic;background:var(--glow);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #f7a6c955)}
+h2{font-size:clamp(1.75rem, 6.5vw, 2.2rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+.muted{color:var(--mist)}
+.small{font-size:.82rem}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.center{text-align:center;align-items:center}
+
+/* persona */
+.persona{display:flex;gap:14px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;flex:none;overflow:hidden;border:1px solid var(--gold);box-shadow:0 0 0 4px var(--gold-soft),0 0 30px #d8b26a40;
+  background:radial-gradient(circle at 50% 38%, #f3d9a6 0 14%, transparent 15%),radial-gradient(circle at 50% 105%, #8e5a86 0 45%, transparent 46%),radial-gradient(circle at 50% 40%, #3a2850, #1b1226);}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.lg{width:112px;height:112px}
+.persona b{font-family:var(--display);font-size:1.25rem;font-weight:600}
+.ai-note{font-size:.72rem;color:var(--mist);border:1px solid var(--line);border-radius:999px;padding:2px 9px;display:inline-block;align-self:flex-start}
+
+/* hero */
+.hero{padding-block:8px 8px}
+.hero-cards{display:flex;justify-content:center;gap:10px;margin-block:6px 4px}
+.hero-cards{position:relative}
+.hero-cards::before{content:"";position:absolute;inset:-30px -40px;background:radial-gradient(closest-side,#9d6bff66,transparent);filter:blur(10px);z-index:-1}
+.hero-cards .mini{width:min(27vw,112px);aspect-ratio:4/7;border-radius:9px;max-width:100%;animation:float 5s ease-in-out infinite}
+.hero-cards .mini:nth-child(2){animation-delay:-1.6s}.hero-cards .mini:nth-child(3){animation-delay:-3.2s}
+@keyframes float{50%{translate:0 -8px}}
+.hero-cards .mini:nth-child(1){transform:rotate(-8deg) translateY(6px)}
+.hero-cards .mini:nth-child(3){transform:rotate(8deg) translateY(6px)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:.82rem;color:var(--mist)}
+.trust span::before{content:"✦";color:var(--gold);margin-right:6px;font-size:.7rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.how div{border-top:1px solid var(--line);padding-top:10px;font-size:.85rem;color:var(--mist);min-width:0}
+.how strong{display:block;color:var(--fg);font-family:var(--display);font-size:1.1rem;font-weight:600}
+
+/* buttons */
+.btn{appearance:none;border:0;cursor:pointer;font:700 1rem/1 var(--body);letter-spacing:.02em;border-radius:999px;padding:18px 26px;width:100%;
+  background:var(--glow);background-size:160% 100%;color:#1d0f2e;box-shadow:0 8px 34px #f7a6c955, 0 0 0 1px #ffffff40 inset;animation:sheen 6s ease-in-out infinite;transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 44px #c7a2ff77, 0 0 0 1px #ffffff60 inset}
+@keyframes sheen{50%{background-position:100% 0}}
+.btn:focus-visible,.opt:focus-visible,.field:focus-visible,.deck .card:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.link{background:none;border:0;color:var(--mist);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;padding:6px}
+
+/* quiz */
+.progress{height:4px;background:var(--velvet-2);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--violet),var(--rose),var(--gold));box-shadow:0 0 12px #c7a2ff;transition:width .4s ease}
+.qhead{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:linear-gradient(160deg,#2a1a4cd9,#140c28d9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font:500 1rem var(--body);cursor:pointer;transition:border-color .15s, background .15s}
+.opt:hover{border-color:var(--gold);background:var(--velvet-2)}
+.opt .dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);flex:none}
+.field{width:100%;background:var(--velvet);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font:500 1.05rem var(--body)}
+.field::placeholder{color:#8c819b}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+select.field{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+
+/* loading */
+/* crystal ball (img/crystal-ball.webp): sphere centre at 50.6% / 38.6%, radius 46.7% of width.
+   The painted mist is overlaid with two slow counter-rotating light layers + sparks so it feels alive. */
+.crystal{position:relative;width:min(56vw,210px);aspect-ratio:520/680;margin:4px auto 0;animation:hover 6s ease-in-out infinite}
+.crystal img{position:relative;width:100%;height:100%;display:block;z-index:1}
+.crystal::before{content:"";position:absolute;left:-30%;right:-30%;top:-18%;height:110%;background:radial-gradient(closest-side at 50.6% 45%,#c77dff66,#f49ac62e 55%,transparent);filter:blur(6px);animation:aura 3.2s ease-in-out infinite;z-index:0}
+.crystal::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(closest-side,#00000099,transparent);z-index:0}
+.mist{position:absolute;left:9.5%;width:82%;top:7.2%;aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.mist::before,.mist::after{content:"";position:absolute;inset:-25%;border-radius:50%}
+.mist::before{background:conic-gradient(from 0deg,transparent 0 10%,#ff9fd855 18%,transparent 30%,#a77bff55 45%,transparent 58%,#ffd98a40 70%,transparent 82%);filter:blur(14px);animation:swirl 9s linear infinite}
+.mist::after{background:radial-gradient(circle at 35% 60%,#f7a6c955,transparent 35%),radial-gradient(circle at 68% 38%,#9d6bff66,transparent 38%);filter:blur(10px);animation:swirl 13s linear infinite reverse}
+.mist i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff6dc;box-shadow:0 0 6px #ffd98a,0 0 14px #f7a6c9;opacity:0;animation:glint 2.6s ease-in-out infinite;z-index:1}
+.ball-shine{position:absolute;left:14%;top:9%;width:30%;height:18%;border-radius:50%;background:radial-gradient(closest-side,#ffffff55,transparent);transform:rotate(-28deg);z-index:3;pointer-events:none;animation:shine 4s ease-in-out infinite}
+/* "the ball is searching": zodiac rune ring + filling progress ring (behind the stand), sparks pulled
+   into the sphere, a heartbeat of light at its core, and a vision per step (initials, signs, a card). */
+.rings{position:absolute;width:110%;left:-4.4%;top:-3.45%;aspect-ratio:1;z-index:0;overflow:visible;pointer-events:none}
+.rings .spin{transform-origin:110px 110px;animation:swirl 38s linear infinite}
+.rings .spin.rev{animation-duration:26s;animation-direction:reverse}
+.rings .glyphs{font:10px/1 "Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",sans-serif;fill:#f2c97b;opacity:.75}
+.rings .prog{stroke-dasharray:100;stroke-dashoffset:100;animation:prog var(--dur,6s) linear forwards;filter:drop-shadow(0 0 3px #ffd98a)}
+@keyframes prog{to{stroke-dashoffset:0}}
+.pull{position:absolute;left:50.6%;top:38.6%;width:0;height:0;z-index:2;pointer-events:none}
+.pull i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#fff3d6;box-shadow:0 0 6px #ffd98a,0 0 12px #c77dff;opacity:0;animation:pullin 1.8s cubic-bezier(.55,0,.9,.4) infinite}
+@keyframes pullin{0%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(.6)}20%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:rotate(calc(var(--a) + 70deg)) translateX(6px) scale(.2)}}
+.core{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;background:radial-gradient(closest-side,#fff8ecdd,#ffc4e6aa 28%,#b98aff55 55%,transparent);animation:beat var(--beat,1.6s) ease-in-out infinite;z-index:1}
+@keyframes beat{0%,100%{transform:scale(.55);opacity:.45}45%{transform:scale(1.05);opacity:1}}
+.vision{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6%;z-index:2;font-family:var(--display);font-weight:600;color:#fff4d8;text-shadow:0 0 10px #ffd98a,0 0 24px #f7a6c9;opacity:0;filter:blur(8px);transform:scale(.85);transition:opacity .7s ease,filter .7s ease,transform .9s ease}
+.vision.show{opacity:.95;filter:blur(0);transform:scale(1)}
+.vision .ini{font-size:clamp(1.6rem,8vw,2.2rem);font-style:italic}
+.vision .gl{font-size:clamp(1.9rem,9vw,2.5rem);font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",serif}
+.vision .tiny{font-size:.9rem;opacity:.8}
+.vision img{width:30%;border-radius:4px;box-shadow:0 0 18px #ffd98a;animation:cardturn 2s ease-in-out infinite}
+@keyframes cardturn{50%{transform:rotateY(180deg) scale(1.05)}}
+.steps{display:flex;gap:10px;justify-content:center;margin-top:-6px}
+.steps i{width:7px;height:7px;transform:rotate(45deg);border:1px solid #f2c97b88;transition:background .4s, box-shadow .4s}
+.steps i.on{background:#f2c97b;box-shadow:0 0 10px #ffd98a}
+.crystal.searching .mist::before{animation-duration:4.5s}
+.crystal.searching .mist::after{animation-duration:7s}
+@keyframes hover{50%{transform:translateY(-6px)}}
+@keyframes aura{50%{opacity:.55;transform:scale(1.06)}}
+@keyframes swirl{to{transform:rotate(360deg)}}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@keyframes shine{50%{opacity:.5}}
+.loadline{font-family:var(--display);font-style:italic;font-size:1.3rem;color:#f3e3c8;text-shadow:0 0 18px #c77dff66}
+.loadline.in{animation:fade .6s ease both}
+.loadline{min-height:1.6em}
+.compat{background:linear-gradient(160deg,#2a1a4cd9,#140c28d9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.signs{display:flex;align-items:center;justify-content:center;gap:14px;font-family:var(--display);font-size:1.3rem}
+.signs .glyph{font-size:2rem;color:var(--gold);line-height:1}
+.signs .x{color:var(--rose)}
+
+/* cards: illustrated deck (img/cards/NN.webp), back = img/cards/back.webp */
+.card{position:relative;aspect-ratio:4/7;perspective:1000px;border-radius:10px;max-width:100%}
+.card .in{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.25,.8,.25,1);transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.back,.mini{background:#1a1030 url("img/cards/back.webp") center/cover no-repeat;
+  box-shadow:0 10px 30px #00000080, 0 0 22px #9d6bff40, 0 0 0 1px #f2c97b55;overflow:hidden}
+.back::after,.mini::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,#fff6dd26 50%,transparent 62%);background-size:260% 100%;animation:shimmer 6s ease-in-out infinite;mix-blend-mode:screen}
+.mini{position:relative}
+@keyframes shimmer{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
+.face{transform:rotateY(180deg);background:#140b24;box-shadow:0 0 0 1px #f2c97b88, 0 12px 34px #00000099}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b071600 62%,#0b0716d9 88%,#0b0716f2);pointer-events:none}
+.face .num{position:absolute;top:5%;left:50%;transform:translateX(-50%);z-index:1;padding:1px 9px 2px;border-radius:99px;background:#0b0716b8;border:1px solid #f2c97b66;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:clamp(.72rem,3vw,.95rem);letter-spacing:.18em;color:#ffe3a3;text-shadow:0 0 6px #000,0 0 14px #000c}
+.face .nm{position:absolute;left:8%;right:8%;bottom:5.5%;z-index:2;text-align:center;font-family:var(--display);font-weight:600;font-size:clamp(.68rem,2.9vw,.92rem);line-height:1.05;text-transform:uppercase;letter-spacing:.08em;color:#ffe3a3;text-shadow:0 1px 6px #000}
+.face .nm::before,.face .nm::after{content:"";display:block;height:1px;margin:3px auto;width:60%;background:linear-gradient(90deg,transparent,#f2c97b,transparent)}
+/* reveal: a halo of candlelight blooms behind the card as it turns */
+.card::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,#ffd98a66,#c7a2ff33 55%,transparent);opacity:0;transform:scale(.6);pointer-events:none;z-index:-1}
+.card.flip::before{animation:halo 2.4s ease-out .35s both}
+@keyframes halo{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1.05)}100%{opacity:.45;transform:scale(1)}}
+.card.flip .face{animation:glowin 2.4s ease-out .5s both}
+@keyframes glowin{0%{box-shadow:0 0 0 1px #f2c97b88,0 0 0 #ffd98a00}40%{box-shadow:0 0 0 1px #ffe3a3,0 0 38px #ffd98acc}100%{box-shadow:0 0 0 1px #f2c97b99,0 0 20px #c7a2ff55}}
+.sparks{position:absolute;inset:0;pointer-events:none;z-index:3}
+.sparks i{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff3cf;box-shadow:0 0 6px #ffd98a,0 0 12px #f7a6c9;opacity:0;animation:spark 1.6s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.2)}}
+.deck{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:16px}
+.deck .back{border-radius:7px}.deck .card{border-radius:7px}
+.deck .card{cursor:pointer;transition:transform .25s ease, opacity .25s, filter .25s}
+.deck .card:hover{transform:translateY(-5px);filter:drop-shadow(0 0 12px #ffd98a88)}
+.deck .card.picked{transform:translateY(-8px);opacity:.3;pointer-events:none}
+.deck.shuffling .card{animation:shuf .5s ease-in-out 2}
+@keyframes shuf{50%{transform:translateX(var(--dx,6px)) rotate(var(--dr,3deg))}}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-inline:-6px}
+.slot{display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0}
+.slot .label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);text-align:center}
+.slot .card{width:100%}
+.slot .empty{width:100%;aspect-ratio:4/7;border:1px dashed #d8b26a66;border-radius:10px;background:radial-gradient(closest-side,#9d6bff1f,transparent)}
+
+/* reading */
+.reading{display:flex;flex-direction:column;gap:18px}
+.rcard{background:linear-gradient(160deg,#2a1a4cd9,#140c28d9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rcard h3 span{color:var(--gold)}
+.rhead{display:flex;gap:14px;align-items:center}
+.rhead .thumb{width:58px;flex:none;aspect-ratio:4/7;border-radius:6px;background:#140b24 center/cover no-repeat;box-shadow:0 0 0 1px #f2c97b88,0 0 18px #ffd98a40}
+.rhead .meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.kw{font-size:.78rem;color:var(--rose);font-style:italic;font-family:var(--display);font-size:1rem;line-height:1.2}
+.whisper{border-left:2px solid var(--gold);padding-left:12px;font-family:var(--display);font-style:italic;font-size:1.08rem;color:#f3e3c8;line-height:1.35}
+.locked{position:relative}
+.locked .txt{filter:blur(6px);user-select:none;pointer-events:none}
+.hook{font-size:.97rem;line-height:1.5;color:#efe6f6}
+.hook b{color:var(--gold);font-weight:600}
+.opener{align-items:flex-start;gap:12px;padding:4px 2px}
+.opener .whisper{margin:0}
+.locked .lockbox{position:relative}
+.locked .lockbox::after{content:attr(data-lock);position:absolute;top:50%;white-space:nowrap;left:50%;transform:translate(-50%,-50%);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);border:1px solid var(--gold);color:var(--gold);padding:6px 12px;border-radius:99px}
+
+/* paywall */
+.pay{display:flex;flex-direction:column;gap:12px;border:1px solid #f2c97b66;border-radius:20px;padding:20px;background:linear-gradient(165deg,#3a1d63e6,#1a0f33e6 60%,#0f2a40e6);box-shadow:0 0 60px #9d6bff33;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.plan{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#0b0716cc}
+.plan.best{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.plan .ptop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan .price{font-family:var(--body);font-size:1.75rem;font-weight:700;letter-spacing:-.01em;font-variant-numeric:lining-nums;background:var(--glow);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan ul{margin:4px 0 6px;padding-left:18px;color:var(--mist);font-size:.92rem}
+.wish{margin:-4px 0 2px;text-align:right;font-family:var(--body);font-size:.78rem;font-weight:500;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.badge{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;background:var(--glow);color:#221405;border-radius:99px;padding:4px 9px;font-weight:700}
+.fine{font-size:.75rem;color:var(--mist);text-align:center}
+.card.waiting{animation:waitglow 2.4s ease-in-out infinite}
+@keyframes waitglow{50%{filter:drop-shadow(0 0 14px #ffd98a99)}}
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:#07040fcc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
+@media (min-width:600px){.gate{align-items:center}}
+.gate-card{position:relative;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;padding:22px 20px 18px;border-radius:22px;border:1px solid #f2c97b66;background:linear-gradient(165deg,#3a1d63,#1a0f33 60%,#0f2a40);box-shadow:0 0 70px #9d6bff44,0 20px 60px #000c}
+.gate-card h3{font-size:1.35rem}
+.gate-x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mist);font-size:1.6rem;line-height:1;cursor:pointer;padding:6px}
+.glabel{font-size:.82rem;font-weight:700;color:var(--fg);margin-bottom:-6px}
+.gerr{color:#ffb4c8;font-size:.82rem;margin-top:-6px}
+.gchk{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--mist);cursor:pointer}
+.gchk input{margin-top:2px;accent-color:#f2c97b;width:16px;height:16px;flex:none}
+
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:.75rem;color:var(--mist);display:flex;flex-direction:column;gap:6px}
+.dev{margin-top:10px;font-size:.75rem;color:#8c819b;text-align:center}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:380px){.how{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Ask <i>Rosalie</i></div>
+    <div class="tag" id="tag">Love tarot</div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script src="lang/en.js"></script>
+<script>
+/* ======================= CONFIG: edit here ======================= */
+const CONFIG = {
+  persona: "Rosalie",
+  personaImg: "img/rosalie.webp", // Rosalie portrait (square). Empty = drawn placeholder.
+  showLifetime: false,      // true when the lifetime area is ready
+  // Prices, currency and checkout links are per market: see MARKET in lang/<language>.js
+  askEmail: true,            // ask for the email before checkout (prefills Hotmart, enables remarketing)
+  leadWebhook: "",           // URL that receives each lead as JSON (n8n, Google Apps Script, CRM). Empty = not sent anywhere
+  showDevUnlock: false       // set to false before going live
+};
+/* ================================================================ */
+
+const $app = document.getElementById("app");
+const track = (ev, data) => { try { if (window.fbq) fbq("track", ev, data || {}); } catch (e) {} };
+const trackCustom = (ev, data) => { try { if (window.fbq) fbq("trackCustom", ev, data || {}); } catch (e) {} };
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem("rosalie_reading") || "null"); } catch(e){ return null; } },
+  set(v){ try { localStorage.setItem("rosalie_reading", JSON.stringify(v)); } catch(e){} }
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const avatar = (lg) => `<div class="avatar${lg?" lg":""}" role="img" aria-label="${UI.portraitAlt}">${CONFIG.personaImg ? `<img src="${esc(CONFIG.personaImg)}" alt="">` : ""}</div>`;
+
+/* ---------- language-independent helpers (words live in lang/*.js) ---------- */
+function signOf(m, d){ if(!m||!d) return null; for (const s of SIGNS){ if (m < s[3] || (m === s[3] && d <= s[4])) return {name:s[0], glyph:s[1]+"︎", el:s[2]}; } return null; }
+const compatKey = (a,b) => [a,b].sort().join("-");
+const cardImg = c => `img/cards/${String(c).padStart(2,"0")}.webp`;
+const posLabel = i => fill((SPREAD[S.q] || POS)[i]);
+/* card tone, for the teaser wording: light, shadow (cards people fear) or mystery */
+const TONE = c => [9,12,13,15,16,18].includes(c) ? "shadow" : [2,4,5,11].includes(c) ? "mystery" : "light";
+const theme = () => fill(THEME[S.q] || UI.themeFallback);
+const qShown = () => esc(fill(qText(S.q || FALLBACK_Q)));
+const openerHTML = () => {
+  const o = OPEN[S.s], f = FEEL[S.f]; if (!o && !f) return "";
+  return `<div class="opener persona">${avatar()}<p class="whisper">“${fill(o||"")}${o&&f?" ":""}${f?f[0]:""}”</p></div>`;
+};
+
+/* ---------- state ---------- */
+const S = { step:0, u:"", h:"", p:"him", um:"", ud:"", hm:"", hd:"", s:"", q:"", f:"", picks:[] };
+const fill = (t) => { const P = PRON[S.p] || PRON.him; return String(t).replace(/\{(\w+)\}/g, (m0,k) => k==="h" ? esc(cap(S.h)||UI.nameFallback) : k==="u" ? esc(cap(S.u)||UI.userFallback) : (k in P ? P[k] : m0)); };
+
+
+/* ---------- views ---------- */
+function render(html){ $app.innerHTML = `<div class="fade">${html}</div>`; window.scrollTo(0,0); }
+
+function viewHero(){
+  render(`
+  <section class="hero stack center">
+    <div class="hero-cards" aria-hidden="true"><div class="mini"></div><div class="mini"></div><div class="mini"></div></div>
+    <p class="eyebrow">${UI.hero.eyebrow}</p>
+    <h1>${UI.hero.h1}</h1>
+    <p class="muted">${UI.hero.sub}</p>
+    <button class="btn" id="start">${UI.hero.start}</button>
+    <div class="trust">${UI.hero.trust.map(t=>`<span>${t}</span>`).join("")}</div>
+  </section>
+  <section class="stack" style="margin-top:30px">
+    <div class="persona">${avatar()}<div class="stack" style="gap:4px"><b>${UI.hero.hi}</b><span class="ai-note">${UI.hero.aiNote}</span></div></div>
+    <p class="muted">${UI.hero.intro}</p>
+    <div class="how">
+      ${UI.hero.how.map(([t,d])=>`<div><strong>${t}</strong>${d}</div>`).join("")}
+    </div>
+  </section>`);
+  document.getElementById("start").onclick = () => { track("ViewContent",{content_name:"quiz_start"}); S.step=0; viewStep(); };
+}
+
+function viewStep(){
+  const st = STEPS[S.step]; const pct = Math.round((S.step)/(STEPS.length+2)*100);
+  let body = "";
+  if (st.type==="text"){
+    body = `<input class="field" id="inp" type="text" autocomplete="given-name" maxlength="24" placeholder="${st.ph}" value="${esc(S[st.k])}">
+      <button class="btn" id="next" ${S[st.k]?"":"disabled"}>${UI.cont}</button>`;
+  } else if (st.type==="choice"){
+    const opts = typeof st.opts === "function" ? st.opts() : st.opts;
+    body = `<div class="opts">${opts.map(o=>{const [v,l] = Array.isArray(o)?o:[o,qText(o)]; return `<button class="opt" data-v="${esc(v)}"><span class="dot"></span>${esc(fill(l))}</button>`;}).join("")}</div>`;
+  } else if (st.type==="date"){
+    const m = S[st.k[0]+"m"], d = S[st.k[0]+"d"];
+    body = `<div class="row2">
+      <select class="field" id="mm" aria-label="${UI.month}"><option value="">${UI.month}</option>${MONTHS.map((n,i)=>`<option value="${i+1}" ${+m===i+1?"selected":""}>${n}</option>`).join("")}</select>
+      <select class="field" id="dd" aria-label="${UI.day}"><option value="">${UI.day}</option>${Array.from({length:31},(_,i)=>`<option ${+d===i+1?"selected":""}>${i+1}</option>`).join("")}</select>
+    </div>
+    <button class="btn" id="next" ${m&&d?"":"disabled"}>${UI.cont}</button>
+    ${st.optional?`<button class="link" id="skip">${UI.skipBday(PRON[S.p].his)}</button>`:""}`;
+  }
+  render(`
+    <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <div class="qhead">
+      <div class="persona" style="gap:10px">${avatar()}<span class="small muted">${UI.listening}</span></div>
+      <h2>${fill(st.q)}</h2>
+      ${st.sub?`<p class="muted">${fill(st.sub)}</p>`:""}
+    </div>
+    <div class="stack" style="margin-top:18px">${body}</div>
+    ${S.step>0?`<button class="link" id="back" style="margin-top:14px">${UI.back}</button>`:""}`);
+
+  const next = () => { S.step++; S.step < STEPS.length ? viewStep() : viewShuffle(); };
+  const back = document.getElementById("back"); if (back) back.onclick = () => { S.step--; viewStep(); };
+  if (st.type==="text"){
+    const inp = document.getElementById("inp"), btn = document.getElementById("next");
+    inp.focus();
+    inp.oninput = () => { S[st.k] = inp.value.trim(); btn.disabled = !S[st.k]; };
+    inp.onkeydown = e => { if (e.key==="Enter" && S[st.k]) next(); };
+    btn.onclick = next;
+  } else if (st.type==="choice"){
+    $app.querySelectorAll(".opt").forEach(b => b.onclick = () => { S[st.k] = b.dataset.v; setTimeout(next, 120); });
+  } else {
+    const p = st.k[0], mm = document.getElementById("mm"), dd = document.getElementById("dd"), btn = document.getElementById("next");
+    const upd = () => { S[p+"m"] = mm.value; S[p+"d"] = dd.value; btn.disabled = !(mm.value && dd.value); };
+    mm.onchange = upd; dd.onchange = upd; btn.onclick = next;
+    const sk = document.getElementById("skip"); if (sk) sk.onclick = () => { S[p+"m"]=""; S[p+"d"]=""; next(); };
+  }
+}
+
+function compatHTML(){
+  const a = signOf(+S.um, +S.ud), b = signOf(+S.hm, +S.hd);
+  if (!a) return "";
+  if (!b) return `<div class="compat center"><p class="eyebrow">${UI.yourSign}</p><div class="signs"><span class="glyph">${a.glyph}</span>${a.name}</div><p class="muted small">${UI.addBday(PRON[S.p].his)}</p></div>`;
+  const [label, txt] = COMPAT[compatKey(a.el,b.el)];
+  return `<div class="compat center"><p class="eyebrow">${UI.yourConnection}</p>
+    <div class="signs"><span><span class="glyph">${a.glyph}</span><br>${a.name}</span><span class="x">+</span><span><span class="glyph">${b.glyph}</span><br>${b.name}</span></div>
+    <h3>${label}</h3><p class="muted">${txt}</p></div>`;
+}
+
+function viewShuffle(){
+  trackCustom("QuizComplete");
+  const STEP = 2000, a = signOf(+S.um, +S.ud), b = signOf(+S.hm, +S.hd);
+  const ini = s => esc((cap(s)||"✦").charAt(0));
+  const steps = [
+    {line:UI.load[0](esc(cap(S.u)), esc(cap(S.h))), vision:`<span class="ini">${ini(S.u)}</span><span class="tiny">✦</span><span class="ini">${ini(S.h)}</span>`, beat:"1.6s"},
+    {line:UI.load[1], vision:`<span class="gl">${a?a.glyph:"☾︎"}</span><span class="tiny">✦</span><span class="gl">${b?b.glyph:"☽︎"}</span>`, beat:"1.15s"},
+    {line:UI.load[2], vision:`<img src="img/cards/back.webp" alt="">`, beat:".8s"}
+  ];
+  const ZOD = ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"].map(g=>g+"︎").join("  ✦  ") + "  ✦  ";
+  const sparks = Array.from({length:14},(_,k)=>`<i style="--a:${Math.round(k*360/14 + Math.random()*20)}deg;animation-delay:${(-Math.random()*1.8).toFixed(2)}s"></i>`).join("");
+  render(`<section class="stack center" style="margin-top:20px">
+    <div class="crystal searching" aria-hidden="true" style="--dur:${STEP*steps.length}ms">
+      <svg class="rings" viewBox="0 0 220 220">
+        <defs><path id="zring" d="M110 110 m-101 0 a101 101 0 1 1 202 0 a101 101 0 1 1 -202 0"/></defs>
+        <circle cx="110" cy="110" r="108" fill="none" stroke="#f2c97b" stroke-opacity=".22" stroke-width=".6"/>
+        <g class="spin rev"><circle cx="110" cy="110" r="96" fill="none" stroke="#f2c97b" stroke-opacity=".45" stroke-width=".8" stroke-dasharray=".6 4.2"/></g>
+        <g class="spin"><text class="glyphs"><textPath href="#zring" textLength="630" lengthAdjust="spacing">${ZOD}</textPath></text></g>
+        <circle class="prog" cx="110" cy="110" r="108" fill="none" stroke="#ffe3a3" stroke-width="1.6" stroke-linecap="round" pathLength="100" transform="rotate(-90 110 110)"/>
+      </svg>
+      <img src="img/crystal-ball.webp" alt="" decoding="async">
+      <div class="mist"><div class="core" id="core"></div><div class="vision" id="vis"></div>
+        <i style="left:30%;top:34%"></i><i style="left:62%;top:28%;animation-delay:-.9s"></i><i style="left:48%;top:58%;animation-delay:-1.7s"></i><i style="left:72%;top:62%;animation-delay:-.4s"></i><i style="left:22%;top:60%;animation-delay:-2.1s"></i></div>
+      <div class="ball-shine"></div>
+      <div class="pull" id="pull">${sparks}</div>
+    </div>
+    <p class="loadline in" id="ll">${steps[0].line}</p>
+    <div class="steps" id="stp">${steps.map((_,k)=>`<i class="${k===0?"on":""}"></i>`).join("")}</div>
+    <div id="cmp" style="width:100%"></div>
+  </section>`);
+  // spark start radius in px (a % of a 0×0 box is 0)
+  const ballW = $app.querySelector(".crystal").offsetWidth;
+  $app.querySelectorAll("#pull i").forEach(el => el.style.setProperty("--r", Math.round(ballW*(.62 + Math.random()*.28)) + "px"));
+  const ll = document.getElementById("ll"), vis = document.getElementById("vis"), core = document.getElementById("core"), dots = $app.querySelectorAll("#stp i");
+  const show = k => {
+    ll.textContent = steps[k].line; ll.classList.remove("in"); void ll.offsetWidth; ll.classList.add("in");
+    core.style.setProperty("--beat", steps[k].beat); dots.forEach((d,j)=>d.classList.toggle("on", j<=k));
+    vis.classList.remove("show"); setTimeout(()=>{ vis.innerHTML = steps[k].vision; vis.classList.add("show"); }, k ? 380 : 250);
+    setTimeout(()=>vis.classList.remove("show"), STEP - 420);
+  };
+  let i = 0; show(0);
+  const t = setInterval(() => { i++; if (i < steps.length) show(i); if (i===1) document.getElementById("cmp").innerHTML = `<div class="fade">${compatHTML()}</div>`; if (i>=steps.length){ clearInterval(t); viewDraw(); } }, STEP);
+}
+
+function shuffled(){ const a = CARDS.map((_,i)=>i); for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+function viewDraw(){
+  const order = shuffled().slice(0,12); S.picks = [];
+  render(`
+    <div class="progress" aria-hidden="true"><i style="width:85%"></i></div>
+    <div class="qhead center stack" style="gap:8px">
+      <h2>${UI.chooseTitle}</h2>
+      <p class="muted">${UI.chooseSub(esc(cap(S.h)))}</p>
+    </div>
+    <div class="picks" style="margin-top:18px" id="picks">${[0,1,2].map(i=>`<div class="slot"><div class="empty"></div><span class="label">${posLabel(i)}</span></div>`).join("")}</div>
+    <div class="deck shuffling" id="deck">${order.map((c,i)=>`<div class="card" tabindex="0" role="button" aria-label="${UI.faceDown(i+1)}" data-c="${c}" style="--dx:${(i%2?-1:1)*6}px;--dr:${(i%3-1)*4}deg"><div class="in"><div class="back"></div></div></div>`).join("")}</div>
+    <div style="margin-top:18px"><button class="btn" id="reveal" disabled>${UI.pickN(3)}</button></div>`);
+  const slots = $app.querySelectorAll(".slot"); const btn = document.getElementById("reveal");
+  const pick = el => {
+    if (S.picks.length>=3 || el.classList.contains("picked")) return;
+    el.classList.add("picked"); const c = +el.dataset.c; S.picks.push(c);
+    const s = slots[S.picks.length-1]; s.querySelector(".empty").outerHTML = cardHTML(c,false);
+    btn.textContent = S.picks.length<3 ? UI.pickN(3-S.picks.length) : UI.reveal;
+    btn.disabled = S.picks.length<3;
+  };
+  $app.querySelectorAll(".deck .card").forEach(el => { el.onclick = () => pick(el); el.onkeydown = e => { if (e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(el);} }; });
+  btn.onclick = () => { saveReading(); (CONFIG.askEmail && !S.email) ? viewEmail() : viewReveal(); };
+}
+
+function cardHTML(c, flipped){
+  const [n,name] = CARDS[c];
+  return `<div class="card${flipped?" flip":""}"><div class="in"><div class="back"></div><div class="face"><img src="${cardImg(c)}" alt="${UI.cardAlt(name)}" decoding="async"><span class="num">${n}</span><span class="nm">${name}</span></div></div></div>`;
+}
+function sparkle(el){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.createElement("div"); box.className = "sparks";
+  for (let i=0;i<16;i++){ const a = Math.random()*6.283, d = 40 + Math.random()*55;
+    box.insertAdjacentHTML("beforeend", `<i style="--x:${(Math.cos(a)*d).toFixed(1)}px;--y:${(Math.sin(a)*d*1.3).toFixed(1)}px;animation-delay:${(Math.random()*.35).toFixed(2)}s"></i>`); }
+  el.appendChild(box); setTimeout(()=>box.remove(), 2400);
+}
+
+function saveReading(){ store.set({email:S.email||"",optin:!!S.optin,u:S.u,h:S.h,p:S.p,um:S.um,ud:S.ud,hm:S.hm,hd:S.hd,s:S.s,q:S.q,f:S.f,picks:S.picks,t:Date.now()}); }
+
+function readingBlocks(full){
+  return S.picks.map((c,i)=>{
+    const [n,name] = CARDS[c]; const text = fill((CARD_TEXT[S.s] && CARD_TEXT[S.s][c] || [])[i] || CARDS[c][3+i]); const [kw, whisper] = LORE[c];
+    const locked = !full && i>0;
+    const hook = locked ? HOOK[i][TONE(c)].replace("{N}", `<b>${name}</b>`).replace("{T}", `<b>${theme()}</b>`).replace("{P}", posLabel(i)).replace(/\?”\./g, "?”") : "";
+    return `<article class="rcard${locked?" locked":""}">
+      <div class="rhead"><div class="thumb" style="background-image:url('${cardImg(c)}')"></div>
+        <div class="meta"><p class="eyebrow">${posLabel(i)}</p><h3><span>${n} · ${name}</span></h3><p class="kw">${kw}</p></div></div>
+      ${locked?`<p class="hook">${hook}</p>`:""}
+      <div class="lockbox" data-lock="${UI.unlockToRead}"><div class="txt stack" style="gap:10px"><p class="whisper">“${whisper}”</p><p>${text}</p></div></div></article>`;
+  }).join("");
+}
+
+function viewReveal(){
+  render(`
+    <div class="center stack" style="gap:8px"><p class="eyebrow">${UI.yourCards(esc(cap(S.u)))}</p><h2>${UI.rosalieSees}</h2></div>
+    <div class="picks" style="margin-top:18px">${S.picks.map((c,i)=>`<div class="slot">${cardHTML(c,false)}<span class="label">${posLabel(i)}</span></div>`).join("")}</div>
+    <div class="reading" style="margin-top:22px">
+      ${openerHTML()}
+      ${readingBlocks(false)}
+      <article class="rcard locked"><p class="eyebrow">${UI.adviceTitle}</p>
+        <p class="hook">${UI.adviceHook(qShown(), (FEEL[S.f]||[,UI.heartDefault])[1])}</p>
+        <div class="lockbox" data-lock="${UI.unlockToRead}"><p class="txt">${fill(ADVICE[S.q]||ADVICE[FALLBACK_Q])}</p></div></article>
+    </div>
+    <div style="margin-top:22px">${paywallHTML()}</div>`);
+  const cards = $app.querySelectorAll(".picks .card");
+  cards.forEach((el,i)=> setTimeout(()=>{ el.classList.add("flip"); setTimeout(()=>sparkle(el), 450); }, 500 + i*900));
+  bindPaywall();
+}
+
+function checkoutURL(base){
+  const qs = new URLSearchParams(location.search); const out = new URLSearchParams();
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(k=>{ if(qs.get(k)) out.set(k, qs.get(k)); });
+  const s = out.toString(); return s ? base + (base.includes("?")?"&":"?") + s : base;
+}
+
+function paywallHTML(){
+  return `<section class="pay" id="pay">
+    <div class="persona">${avatar()}<p><b>${UI.pay.hidden}</b><br><span class="muted small">${UI.pay.speak(qShown())}</span></p></div>
+    ${CONFIG.showLifetime?`    <div class="plan best">
+      <div class="ptop"><span class="badge">${UI.pay.best}</span><span class="muted small">${UI.pay.other} ${MARKET.prices.competitor}</span></div>
+      <div class="ptop"><h3>${UI.pay.lifetimeTitle}</h3><span class="price">${MARKET.prices.lifetime}</span></div>
+      <ul>${UI.pay.lifetimeList.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <a class="btn" id="buyL" href="${checkoutURL(MARKET.checkout.lifetime)}" style="text-align:center;text-decoration:none">${UI.pay.lifetimeBtn}</a>
+    </div>`:""}
+    <div class="plan${CONFIG.showLifetime?"":" best"}">
+      <div class="ptop"><h3>${CONFIG.showLifetime?UI.pay.readingOnly:UI.pay.fullReading}</h3><span class="price">${MARKET.prices.reading}</span></div>
+      ${MARKET.prices.readingNote?`<p class="wish">${MARKET.prices.readingNote}</p>`:""}
+      <ul><li>${posLabel(1)}</li><li>${posLabel(2)}</li><li>${UI.pay.adviceItem}</li></ul>
+      <a class="btn${CONFIG.showLifetime?" ghost":""}" id="buyR" href="${checkoutURL(MARKET.checkout.reading)}" style="text-align:center;text-decoration:none">${UI.pay.unlock}</a>
+    </div>
+    <p class="fine">${UI.pay.fine}</p>
+    ${CONFIG.showDevUnlock?`<p class="dev"><button class="link" id="devUnlock">${UI.pay.devUnlock}</button></p>`:""}
+  </section>`;
+}
+function bindPaywall(){
+  const l = document.getElementById("buyL"), r = document.getElementById("buyR");
+  const go = (el, kind, value) => { if (!el) return; el.onclick = (e) => {
+    if (!CONFIG.askEmail) { track("InitiateCheckout",{content_name:kind,value,currency:MARKET.currency}); return; }
+    if (S.email) { el.setAttribute("href", withBuyer(el.getAttribute("href"))); track("InitiateCheckout",{content_name:kind,value,currency:MARKET.currency}); return; }
+    e.preventDefault(); emailGate(el.getAttribute("href"), kind, value);
+  }; };
+  go(l, "lifetime", MARKET.value.lifetime); go(r, "reading", MARKET.value.reading);
+  const d = document.getElementById("devUnlock"); if (d) d.onclick = () => viewFull();
+}
+
+/* ---------- email before checkout ----------
+   A real reason to give it ("where should I send your reading"), prefilled into the Hotmart checkout,
+   and sent to CONFIG.leadWebhook for remarketing. No fake urgency, no promise. */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+function withBuyer(url){
+  const u = new URL(url, location.href);
+  if (S.email) u.searchParams.set("email", S.email);
+  if (S.u) u.searchParams.set("name", cap(S.u));
+  return u.toString();
+}
+function sendLead(kind){
+  if (!CONFIG.leadWebhook) return;
+  const qs = new URLSearchParams(location.search), utm = {};
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(k=>{ if(qs.get(k)) utm[k]=qs.get(k); });
+  const body = JSON.stringify({ email:S.email, name:S.u, optin:!!S.optin, partner:S.h, pronoun:S.p, situation:S.s, question:S.q, feeling:S.f,
+    cards:(S.picks||[]).map(c=>CARDS[c][1]), product:kind, lang:document.documentElement.lang||"en", page:location.origin+location.pathname, utm, at:new Date().toISOString() });
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.leadWebhook, new Blob([body], {type:"text/plain"}))) return;
+    fetch(CONFIG.leadWebhook, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain"}, body});
+  } catch(e){}
+}
+function emailGate(href, kind, value){
+  const saved = (store.get()||{});
+  const old = document.getElementById("gate"); if (old) old.remove();
+  document.body.insertAdjacentHTML("beforeend", `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+    <div class="gate-card fade">
+      <button class="gate-x" id="gX" aria-label="${UI.gate.close}">&times;</button>
+      <div class="persona" style="gap:12px">${avatar()}<h3 id="gTitle">${UI.gate.title(S.u?esc(cap(S.u)):"")}</h3></div>
+      <p class="muted small">${UI.gate.sub}</p>
+      <label class="glabel" for="gEmail">${UI.emailLabel}</label>
+      <input class="field" id="gEmail" type="email" inputmode="email" autocomplete="email" placeholder="${UI.emailPh}" value="${esc(S.email||saved.email||"")}">
+      <p class="gerr" id="gErr" hidden>${UI.emailErr}</p>
+      <label class="gchk"><input type="checkbox" id="gOpt" ${S.optin||saved.optin?"checked":""}> <span>${UI.optin}</span></label>
+      <button class="btn" id="gGo">${UI.gate.go}</button>
+      <p class="fine">${UI.emailFine}</p>
+    </div></div>`);
+  const gate = document.getElementById("gate"), inp = document.getElementById("gEmail"), err = document.getElementById("gErr");
+  const close = () => { gate.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  gate.onclick = (e) => { if (e.target === gate) close(); };
+  document.getElementById("gX").onclick = close;
+  setTimeout(()=>inp.focus(), 50);
+  const submit = () => {
+    const v = inp.value.trim();
+    if (!EMAIL_RE.test(v)) { err.hidden = false; inp.focus(); return; }
+    S.email = v; S.optin = document.getElementById("gOpt").checked; saveReading();
+    sendLead(kind);
+    track("InitiateCheckout",{content_name:kind,value,currency:MARKET.currency});
+    const b = document.getElementById("gGo"); b.disabled = true; b.textContent = UI.gate.opening;
+    location.href = withBuyer(href);
+  };
+  inp.onkeydown = (e) => { if (e.key === "Enter") submit(); };
+  inp.oninput = () => { err.hidden = true; };
+  document.getElementById("gGo").onclick = submit;
+}
+
+/* The strategic moment: cards chosen, still face down, curiosity at its peak. Everyone who finishes
+   the quiz lands here, so the remarketing list includes the ones who never click to pay. */
+function viewEmail(){
+  render(`
+    <div class="center stack" style="gap:8px"><p class="eyebrow">${UI.email.eyebrow(S.u?esc(cap(S.u)):"")}</p><h2>${UI.email.title}</h2></div>
+    <div class="picks" style="margin-top:18px">${S.picks.map((c,i)=>`<div class="slot">${cardHTML(c,false)}<span class="label">${posLabel(i)}</span></div>`).join("")}</div>
+    <div class="stack" style="margin-top:20px;gap:12px">
+      <p class="muted center">${UI.email.sub}</p>
+      <label class="glabel" for="eEmail">${UI.emailLabel}</label>
+      <input class="field" id="eEmail" type="email" inputmode="email" autocomplete="email" placeholder="${UI.emailPh}" value="${esc(S.email||"")}">
+      <p class="gerr" id="eErr" hidden>${UI.emailErr}</p>
+      <label class="gchk"><input type="checkbox" id="eOpt" ${S.optin?"checked":""}> <span>${UI.optin}</span></label>
+      <button class="btn" id="eGo">${UI.reveal}</button>
+      <p class="fine">${UI.emailFine}</p>
+    </div>`);
+  const inp = document.getElementById("eEmail"), err = document.getElementById("eErr");
+  $app.querySelectorAll(".picks .card").forEach(el => el.classList.add("waiting"));
+  const go = () => {
+    const v = inp.value.trim();
+    if (!EMAIL_RE.test(v)) { err.hidden = false; inp.focus(); return; }
+    S.email = v; S.optin = document.getElementById("eOpt").checked; saveReading();
+    sendLead("lead"); track("Lead",{content_name:"reading_email"});
+    viewReveal();
+  };
+  inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
+  inp.oninput = () => { err.hidden = true; };
+  document.getElementById("eGo").onclick = go;
+}
+
+function viewFull(){
+  const saved = store.get(); if (saved && !S.picks.length) Object.assign(S, saved);
+  if (!S.picks || S.picks.length<3){ render(`<section class="stack center"><h2>${UI.full.notFoundT}</h2><p class="muted">${UI.full.notFoundP}</p><button class="btn" id="again">${UI.full.newReading}</button></section>`); document.getElementById("again").onclick = viewHero; return; }
+  render(`
+    <div class="center stack" style="gap:10px">${avatar(true)}<p class="eyebrow">${UI.full.eyebrow}</p><h2>${esc(cap(S.u))} & ${esc(cap(S.h))}</h2><p class="muted">${UI.full.question} ${esc(fill(qText(S.q)))}</p></div>
+    <div class="picks" style="margin-top:18px">${S.picks.map((c,i)=>`<div class="slot">${cardHTML(c,true)}<span class="label">${posLabel(i)}</span></div>`).join("")}</div>
+    <div class="reading" style="margin-top:22px">
+      ${openerHTML()}
+      ${compatHTML()}
+      ${readingBlocks(true)}
+      <article class="rcard"><p class="eyebrow">${UI.adviceTitle}</p><p>${fill(ADVICE[S.q]||ADVICE[FALLBACK_Q])}</p>${FEEL[S.f]?`<p class="whisper">“${FEEL[S.f][2]}”</p>`:""}</article>
+      <p class="fine">${UI.full.disclaimer}</p>
+      <button class="btn ghost" id="again">${UI.full.again}</button>
+    </div>`);
+  document.getElementById("again").onclick = viewHero;
+}
+
+
+/* ---------- night sky ----------
+   Painted once into two offscreen layers (far: Milky Way dust + faint stars, near: brighter stars),
+   so the only thing animated per frame is a small set of bright stars that scintillate the way real
+   stars do: small, fast, irregular flicker, not a slow uniform fade. Layers drift with scroll/tilt. */
+(function(){
+  const cv = document.getElementById("sky"); if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d"); const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const R = Math.random;
+  const gauss = () => (R()+R()+R()+R()-2)/2;               // cheap ~normal, mostly within ±1
+  // real star colours by temperature, weighted toward white / pale yellow
+  const TEMPS = [[255,255,255],[255,255,255],[255,250,240],[255,244,228],[248,248,255],[236,242,255],[255,232,205],[222,232,255],[255,214,180]];
+  const tint = () => TEMPS[R()*TEMPS.length|0];
+  let W=0,H=0,dpr=1,LH=0,far=null,near=null,twinklers=[],sprite=null,px=0,py=0,tx=0,ty=0,shoot=null,last=0,t0=performance.now();
+  const PAD = 40;
+
+  function makeSprite(){ // soft star glow: bright core, quick falloff (no flat halo rings)
+    const s = document.createElement("canvas"); s.width = s.height = 64; const g = s.getContext("2d");
+    const gr = g.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,"rgba(255,255,255,1)"); gr.addColorStop(.08,"rgba(255,255,255,.9)");
+    gr.addColorStop(.22,"rgba(255,255,255,.28)"); gr.addColorStop(.5,"rgba(255,255,255,.06)"); gr.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle = gr; g.fillRect(0,0,64,64); return s;
+  }
+  function layer(){ const c = document.createElement("canvas"); c.width = (W+PAD*2)*dpr; c.height = LH*dpr; const g = c.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); return [c,g]; }
+  function dot(g,x,y,r,a,c){ g.globalAlpha=a; g.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`; g.beginPath(); g.arc(x,y,r,0,6.283); g.fill(); }
+
+  function build(){
+    dpr = Math.min(2, devicePixelRatio||1); W = innerWidth; H = innerHeight; LH = Math.ceil(H*1.6);
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const area = (W+PAD*2)*LH/1e6;  // megapixels
+    if (!sprite) sprite = makeSprite();
+
+    // FAR: a faint diagonal Milky Way band (dust glow + dense pinpoints) and the general dim field
+    let g; [far, g] = layer();
+    const ang = -0.55, cx = (W+PAD*2)*.5, cy = LH*.42, ux = Math.cos(ang), uy = Math.sin(ang), band = Math.min(W,H)*.22;
+    for (let i=0;i<90;i++){ // soft dust clouds along the band
+      const s = (R()-.5)*Math.hypot(W,LH)*1.2, o = gauss()*band*.7;
+      const x = cx+ux*s-uy*o, y = cy+uy*s+ux*o, rr = band*(.4+R()*.9);
+      const gr = g.createRadialGradient(x,y,0,x,y,rr); const warm = R()<.5;
+      gr.addColorStop(0, warm?"rgba(210,190,255,.045)":"rgba(170,200,255,.04)"); gr.addColorStop(1,"rgba(0,0,0,0)");
+      g.globalAlpha=1; g.fillStyle=gr; g.fillRect(x-rr,y-rr,rr*2,rr*2);
+    }
+    const nBand = 2600*area;
+    for (let i=0;i<nBand;i++){ const s=(R()-.5)*Math.hypot(W,LH)*1.2, o=gauss()*band; dot(g, cx+ux*s-uy*o, cy+uy*s+ux*o, .25+R()*.35, .15+R()*.45, tint()); }
+    const nField = 900*area;
+    for (let i=0;i<nField;i++){ const m = Math.pow(R(),3); dot(g, R()*(W+PAD*2), R()*LH, .3+m*.5, .18+m*.55, tint()); }
+
+    // NEAR: fewer, brighter stars; magnitude follows a power law (many faint, very few bright)
+    [near, g] = layer(); twinklers = [];
+    const nNear = 260*area;
+    for (let i=0;i<nNear;i++){
+      const m = Math.pow(R(),5), x = R()*(W+PAD*2), y = R()*LH, c = tint();
+      if (m > .22){ // bright ones are drawn live so they can scintillate
+        twinklers.push({x,y,c,r:.7+m*1.3,g:5+m*16,a:.75+m*.25,f1:5+R()*7,f2:11+R()*13,f3:1.2+R()*2,p1:R()*6.3,p2:R()*6.3,p3:R()*6.3,amp:.1+R()*.2});
+      } else dot(g, x, y, .45+m*1.6, .45+m*.6, c);
+    }
+    g.globalAlpha = 1;
+    if (still) draw(performance.now());
+  }
+
+  function blit(img, sp){
+    let oy = -((scrollY||0)*sp + py*sp*30) % LH; if (oy > 0) oy -= LH;
+    const ox = -PAD - px*sp*30;
+    ctx.drawImage(img, ox, oy, W+PAD*2, LH); if (oy + LH < H) ctx.drawImage(img, ox, oy+LH, W+PAD*2, LH);
+    return [ox, oy];
+  }
+
+  function draw(ts){
+    const t = (ts - t0)/1000; last = ts;
+    px += (tx-px)*.04; py += (ty-py)*.04;
+    ctx.clearRect(0,0,W,H); ctx.globalAlpha = 1;
+    blit(far, .04);
+    const [ox, oy] = blit(near, .12);
+    ctx.globalCompositeOperation = "lighter";
+    for (const s of twinklers){
+      for (const yy of [s.y+oy, s.y+oy+LH]){
+        if (yy < -20 || yy > H+20) continue; const x = s.x+ox;
+        const flick = still ? 1 : 1 + s.amp*(.55*Math.sin(t*s.f1+s.p1) + .3*Math.sin(t*s.f2+s.p2) + .15*Math.sin(t*s.f3+s.p3));
+        ctx.globalAlpha = Math.min(1, s.a*flick*.55);
+        const gr = s.g*(.92+.08*flick); ctx.drawImage(sprite, x-gr, yy-gr, gr*2, gr*2);   // glow
+        ctx.globalAlpha = Math.min(1, s.a*flick); ctx.fillStyle = `rgb(${s.c[0]},${s.c[1]},${s.c[2]})`;
+        ctx.beginPath(); ctx.arc(x, yy, s.r, 0, 6.283); ctx.fill();                         // core
+      }
+    }
+    ctx.globalCompositeOperation = "source-over";
+    if (!still){
+      if (!shoot && R() < .0012) { const a = 2.5+R()*.5; shoot = {x:W*(.2+R()*.7), y:H*R()*.35, vx:Math.cos(a)*(14+R()*8), vy:Math.sin(a)*(14+R()*8), life:1, len:90+R()*80}; }
+      if (shoot){ const n = Math.hypot(shoot.vx,shoot.vy), ex = shoot.x - shoot.vx/n*shoot.len, ey = shoot.y - shoot.vy/n*shoot.len;
+        const gl = ctx.createLinearGradient(shoot.x,shoot.y,ex,ey); gl.addColorStop(0,"rgba(255,250,235,.85)"); gl.addColorStop(1,"rgba(255,250,235,0)");
+        ctx.globalAlpha = Math.sin(shoot.life*Math.PI); ctx.strokeStyle = gl; ctx.lineWidth = 1.1; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(shoot.x,shoot.y); ctx.lineTo(ex,ey); ctx.stroke();
+        shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life -= .03; if (shoot.life <= 0) shoot = null; }
+      requestAnimationFrame(draw);
+    }
+    ctx.globalAlpha = 1;
+  }
+  let rt; addEventListener("resize", ()=>{ clearTimeout(rt); rt = setTimeout(build, 150); });
+  addEventListener("pointermove", e=>{ tx=(e.clientX/W-.5); ty=(e.clientY/H-.5); }, {passive:true});
+  addEventListener("deviceorientation", e=>{ if(e.gamma!=null){ tx=Math.max(-1,Math.min(1,e.gamma/30))*.5; ty=Math.max(-1,Math.min(1,(e.beta-40)/30))*.5; } }, {passive:true});
+  if (still) addEventListener("scroll", ()=>requestAnimationFrame(draw), {passive:true});
+  build(); if (!still) requestAnimationFrame(draw);
+})();
+
+/* ---------- boot ---------- */
+document.getElementById("tag").textContent = UI.tag;
+document.getElementById("foot").innerHTML = UI.footer.map(t=>`<p>${t}</p>`).join("");
+function route(){ if (location.hash === "#reading") viewFull(); else viewHero(); }
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
