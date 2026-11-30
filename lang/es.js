@@ -30,7 +30,7 @@ const UI = {
     start: "Empezar mi lectura",
     trust: ["Solo 2 minutos", "Primera carta gratis", "Sin suscripción"],
     hi: "Hola, soy Rosalie.",
-    aiNote: "Tarotista IA",
+    aiNote: "Tarotista",
     intro: "He echado las cartas sobre todo tipo de preguntas de amor: quien se fue, quien se quedó, quien nunca se atrevió a decirlo en voz alta. No te voy a decir lo que tienes que hacer. Te voy a contar lo que muestran las cartas, y tú sabrás lo que significa.",
     how: [["Cuéntame", "de ti y de esa persona que no se te va de la cabeza"], ["Elige", "tres cartas de la baraja"], ["Descubre", "lo que siente, lo que los bloquea y hacia dónde va"]]
   },

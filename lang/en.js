@@ -30,7 +30,7 @@ const UI = {
     start: "Start my reading",
     trust: ["Takes 2 minutes", "Free card preview", "No subscription"],
     hi: "Hi, I'm Rosalie.",
-    aiNote: "AI tarot reader",
+    aiNote: "Tarot reader",
     intro: "I've read the cards for people with every kind of question about love: the ones who left, the ones who stayed, the ones who never said it out loud. I won't tell you what to do. I'll tell you what the cards show, and you'll know what it means.",
     how: [["Tell me", "about you and the person on your mind"], ["Choose", "three cards from the deck"], ["Read", "what they feel, what blocks you, where it's heading"]]
   },
