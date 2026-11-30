@@ -46,6 +46,8 @@
 }
 *{box-sizing:border-box}
 html,body{min-height:100%}
+html,body{overflow-x:clip}                       /* card glows (.card.flip::before) poke past the screen edge; never side-scroll */
+@supports not (overflow:clip){body{overflow-x:hidden}}
 body{
   margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;
   background:
