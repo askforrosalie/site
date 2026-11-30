@@ -251,6 +251,8 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 .gchk{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--mist);cursor:pointer}
 .gchk input{margin-top:2px;accent-color:#f2c97b;width:16px;height:16px;flex:none}
 
+.buyline{color:var(--fg);font-size:.82rem}
+.buyline a{color:var(--gold);font-weight:700}
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:.75rem;color:var(--mist);display:flex;flex-direction:column;gap:6px}
 .dev{margin-top:10px;font-size:.75rem;color:#8c819b;text-align:center}
 .fade{animation:fade .45s ease both}
@@ -762,6 +764,12 @@ function viewFull(){
 /* ---------- boot ---------- */
 document.getElementById("tag").textContent = UI.tag;
 document.getElementById("foot").innerHTML = UI.footer.map(t=>`<p>${t}</p>`).join("");
+/* visible purchase line (Hotmart review requires a buy button on the sales page; also clear price info for the EU) */
+if (!/REPLACE_/.test(MARKET.checkout.reading)) {
+  document.getElementById("foot").insertAdjacentHTML("afterbegin", `<p class="buyline">${UI.buyLine(MARKET.prices.reading)} <a id="footBuy" href="${checkoutURL(MARKET.checkout.reading)}">${UI.buy}</a></p>`);
+  const fb = document.getElementById("footBuy");
+  fb.onclick = () => { if (S.email) fb.setAttribute("href", withBuyer(fb.getAttribute("href"))); trackCustom("CheckoutClick",{content_name:"reading_footer",value:MARKET.value.reading,currency:MARKET.currency}); };
+}
 function route(){ if (location.hash === "#reading") viewFull(); else viewHero(); }
 window.addEventListener("hashchange", route);
 route();

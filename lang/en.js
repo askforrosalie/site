@@ -21,6 +21,7 @@ const UI = {
     "Readings are for entertainment and self-reflection. They do not predict the future and are not advice of any kind. You must be 18+ to purchase.",
     "One-time payment. No subscription, no trial that turns into a charge. Refunds: contact support within 7 days."
   ],
+  buyLine: price => `Full reading with Rosalie: ${price}, one-time payment.`, buy: "Buy",
   portraitAlt: "Portrait of Rosalie",
   hero: {
     eyebrow: "A 3-card love reading",

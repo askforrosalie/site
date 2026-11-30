@@ -8,7 +8,7 @@ const MARKET = {
   value: { reading: 11.11, lifetime: 29.99 },          // se envía al Pixel de Meta
   prices: { reading: "11,11 €", readingNote: "11:11 · pide un deseo", lifetime: "29,99 €", competitor: "14,99 € al mes" },
   checkout: {                                           // página de gracias de Hotmart: https://askforrosalie.com/es/#reading
-    reading:  "https://pay.hotmart.com/REPLACE_READING_CODE_ES",
+    reading:  "https://pay.hotmart.com/M108729666L",
     lifetime: "https://pay.hotmart.com/REPLACE_LIFETIME_CODE_ES"
   }
 };
@@ -21,6 +21,7 @@ const UI = {
     "Las lecturas son para entretenimiento y reflexión personal. No predicen el futuro ni son consejo de ningún tipo. Debes ser mayor de 18 años para comprar.",
     "Pago único. Sin suscripción ni periodo de prueba que se convierta en cobro. Reembolsos: contacta con soporte en un plazo de 15 días."
   ],
+  buyLine: price => `Lectura completa con Rosalie: ${price}, pago único.`, buy: "Comprar",
   portraitAlt: "Retrato de Rosalie",
   hero: {
     eyebrow: "Una lectura del amor con 3 cartas",
