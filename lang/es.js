@@ -70,13 +70,13 @@ const UI = {
   emailFine: "Tu email queda entre tú y yo. Nunca lo compartimos ni lo vendemos.",
   gate: {
     title: u => `¿Dónde te envío tu lectura${u ? `, ${u}` : ""}?`,
-    sub: "Tu lectura completa se abre justo después del pago. También te enviaré un enlace privado por email, para que puedas volver a ella desde cualquier dispositivo.",
+    sub: "Tu lectura completa se abre justo después del pago, aquí mismo. Te llegará también la confirmación por email.",
     go: "Continuar a mi lectura", opening: "Abriendo el pago seguro…", close: "Cerrar"
   },
   email: {
     eyebrow: u => `Tus 3 cartas ya están elegidas${u ? `, ${u}` : ""}`,
     title: "¿Dónde te envía Rosalie tu lectura?",
-    sub: "Están boca abajo, esperándote. Las revelaré aquí mismo y te enviaré por email un enlace privado a tu lectura, para que puedas volver a ella desde cualquier dispositivo."
+    sub: "Están boca abajo, esperándote. Las revelaré aquí mismo, en cuanto me digas dónde escribirte."
   },
   full: {
     notFoundT: "No encontramos tu lectura",

@@ -70,13 +70,13 @@ const UI = {
   emailFine: "Your email stays between us. We never share or sell it.",
   gate: {
     title: u => `Where should I send your reading${u ? `, ${u}` : ""}?`,
-    sub: "Your full reading opens right after checkout. I'll also email you a private link, so you can come back to it on any device.",
+    sub: "Your full reading opens right after checkout, right here. You'll also get the confirmation by email.",
     go: "Continue to my reading", opening: "Opening secure checkout…", close: "Close"
   },
   email: {
     eyebrow: u => `Your 3 cards are chosen${u ? `, ${u}` : ""}`,
     title: "Where should Rosalie send your reading?",
-    sub: "They're face down and waiting. I'll reveal them right here, and email you a private link to your reading so you can come back to it on any device."
+    sub: "They're face down and waiting. I'll reveal them right here, as soon as you tell me where to write to you."
   },
   full: {
     notFoundT: "We couldn't find your reading",

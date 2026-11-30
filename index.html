@@ -240,11 +240,12 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 .fine{font-size:.75rem;color:var(--mist);text-align:center}
 .card.waiting{animation:waitglow 2.4s ease-in-out infinite}
 @keyframes waitglow{50%{filter:drop-shadow(0 0 14px #ffd98a99)}}
-.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:#07040fcc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
-@media (min-width:600px){.gate{align-items:center}}
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;background:#07040fcc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
+.gate-card{margin-top:auto}
+@media (min-width:600px){.gate-card{margin:auto 0}}
 .gate-card{position:relative;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;padding:22px 20px 18px;border-radius:22px;border:1px solid #f2c97b66;background:linear-gradient(165deg,#3a1d63,#1a0f33 60%,#0f2a40);box-shadow:0 0 70px #9d6bff44,0 20px 60px #000c}
 .gate-card h3{font-size:1.35rem}
-.gate-x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mist);font-size:1.6rem;line-height:1;cursor:pointer;padding:6px}
+.gate-x{position:absolute;top:4px;right:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--mist);font-size:1.6rem;line-height:1;cursor:pointer;padding:0}
 .glabel{font-size:.82rem;font-weight:700;color:var(--fg);margin-bottom:-6px}
 .gerr{color:#ffb4c8;font-size:.82rem;margin-top:-6px}
 .gchk{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--mist);cursor:pointer}
@@ -585,7 +586,7 @@ function emailGate(href, kind, value){
       <p class="muted small">${UI.gate.sub}</p>
       <label class="glabel" for="gEmail">${UI.emailLabel}</label>
       <input class="field" id="gEmail" type="email" inputmode="email" autocomplete="email" placeholder="${UI.emailPh}" value="${esc(S.email||saved.email||"")}">
-      <p class="gerr" id="gErr" hidden>${UI.emailErr}</p>
+      <p class="gerr" id="gErr" role="alert" hidden>${UI.emailErr}</p>
       <label class="gchk"><input type="checkbox" id="gOpt" ${S.optin||saved.optin?"checked":""}> <span>${UI.optin}</span></label>
       <button class="btn" id="gGo">${UI.gate.go}</button>
       <p class="fine">${UI.emailFine}</p>
@@ -621,7 +622,7 @@ function viewEmail(){
       <p class="muted center">${UI.email.sub}</p>
       <label class="glabel" for="eEmail">${UI.emailLabel}</label>
       <input class="field" id="eEmail" type="email" inputmode="email" autocomplete="email" placeholder="${UI.emailPh}" value="${esc(S.email||"")}">
-      <p class="gerr" id="eErr" hidden>${UI.emailErr}</p>
+      <p class="gerr" id="eErr" role="alert" hidden>${UI.emailErr}</p>
       <label class="gchk"><input type="checkbox" id="eOpt" ${S.optin?"checked":""}> <span>${UI.optin}</span></label>
       <button class="btn" id="eGo">${UI.reveal}</button>
       <p class="fine">${UI.emailFine}</p>
