@@ -70,6 +70,15 @@ const UI = {
     hi: "Hi, I'm Rosalie.",
     aiNote: "Tarot reader",
     intro: "I've read the cards for people with every kind of question about love: the ones who left, the ones who stayed, the ones who never said it out loud. I won't tell you what to do. I'll tell you what the cards show, and you'll know what it means.",
+    ask: {
+      eyebrow: "Rosalie's crystal ball",
+      title: "What people ask Rosalie most",
+      sub: "Questions like these reach her every night. Yours can be read in the cards too.",
+      cta: "Ask my question",
+      qs: ["Do they still think about me?", "Do they really love me?", "Will they come back?", "Do they feel the same?", "Are they the right one?",
+           "Why did they pull away?", "Do they miss me?", "Do we have a future?", "How do they feel about me now?", "Should I text them?",
+           "Are they being honest with me?", "When will love find me?", "Can we fix this?", "Are they thinking of someone else?"]
+    },
     how: [["Tell me", "about you and the person on your mind"], ["Choose", "three cards from the deck"], ["Read", "what they feel, what blocks you, where it's heading"]]
   },
   cont: "Continue", month: "Month", day: "Day", back: "Back",

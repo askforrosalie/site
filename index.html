@@ -166,6 +166,20 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 @keyframes swirl{to{transform:rotate(360deg)}}
 @keyframes glint{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @keyframes shine{50%{opacity:.5}}
+/* "what people ask Rosalie": the crystal ball on the home page, questions drift in on a spiral and are absorbed */
+.asks{margin-top:46px;text-align:center}
+.asks h2{font-size:1.7rem;margin-top:6px}
+.ask-stage{position:relative;align-self:stretch;height:clamp(340px,96vw,420px);margin:6px -16px 0;overflow:hidden}
+.ask-ball{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%)}
+.ask-ball .crystal{width:min(54vw,215px);margin:0}
+.ask-ball .rings .glyphs{opacity:.55}
+.ask-flash{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,#fff8ecee,#ffc4e6aa 32%,#b98aff55 60%,transparent);opacity:0;z-index:3;pointer-events:none}
+.ask-flash.on{animation:askflash 1.1s ease-out}
+@keyframes askflash{0%{opacity:0;transform:scale(.35)}28%{opacity:.95}100%{opacity:0;transform:scale(1.2)}}
+.wisp{position:absolute;left:0;top:0;z-index:4;pointer-events:none;white-space:nowrap;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1rem,4.4vw,1.15rem);color:#fff1d6;text-shadow:0 0 10px #c77dff,0 0 22px #f49ac699,0 0 2px #000;will-change:transform,opacity,filter;opacity:0}
+.wisp::before{content:"✦";font-style:normal;font-size:.7em;color:#f2c97b;margin-right:.4em;text-shadow:0 0 8px #ffd98a}
+.wisp.still{opacity:.85;transform:translate(-50%,-50%)}
+.asks .btn{margin-top:4px}
 .loadline{font-family:var(--display);font-style:italic;font-size:1.3rem;color:#f3e3c8;text-shadow:0 0 18px #c77dff66}
 .loadline.in{animation:fade .6s ease both}
 .loadline{min-height:1.6em}
@@ -256,6 +270,7 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 .buyline{color:var(--fg);font-size:.82rem}
 .buyline a{color:var(--gold);font-weight:700}
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:10px;font-size:.78rem;color:var(--mist);display:flex;flex-direction:column;gap:6px}
+footer[hidden]{display:none}
 .footlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
 .footlinks a{color:var(--mist);text-decoration:none;padding:12px 8px;min-height:44px;display:inline-flex;align-items:center}
 .footlinks a:hover,.footlinks a:focus-visible{color:var(--fg,#f4eef7);text-decoration:underline}
@@ -338,7 +353,8 @@ const fill = (t) => { const P = PRON[S.p] || PRON.him; return String(t).replace(
 
 
 /* ---------- views ---------- */
-function render(html){ $app.innerHTML = `<div class="fade">${html}</div>`; window.scrollTo(0,0); }
+/* the footer links (About, Privacy, Terms, Contact) show only on the home page; viewHero turns them back on */
+function render(html, home){ $app.innerHTML = `<div class="fade">${html}</div>`; document.getElementById("foot").hidden = !home; window.scrollTo(0,0); }
 
 function viewHero(){
   render(`
@@ -356,8 +372,74 @@ function viewHero(){
     <div class="how">
       ${UI.hero.how.map(([t,d])=>`<div><strong>${t}</strong>${d}</div>`).join("")}
     </div>
-  </section>`);
-  document.getElementById("start").onclick = () => { trackCustom("QuizStart"); S.step=0; viewStep(); };
+  </section>
+  <section class="asks stack center">
+    <p class="eyebrow">${UI.hero.ask.eyebrow}</p>
+    <h2>${UI.hero.ask.title}</h2>
+    <p class="muted">${UI.hero.ask.sub}</p>
+    <div class="ask-stage" id="askStage" role="img" aria-label="${UI.hero.ask.qs.slice(0,4).join(" · ")}">
+      <div class="ask-ball" aria-hidden="true"><div class="crystal">
+        <svg class="rings" viewBox="0 0 220 220">
+          <defs><path id="zring2" d="M110 110 m-101 0 a101 101 0 1 1 202 0 a101 101 0 1 1 -202 0"/></defs>
+          <circle cx="110" cy="110" r="108" fill="none" stroke="#f2c97b" stroke-opacity=".22" stroke-width=".6"/>
+          <g class="spin rev"><circle cx="110" cy="110" r="96" fill="none" stroke="#f2c97b" stroke-opacity=".45" stroke-width=".8" stroke-dasharray=".6 4.2"/></g>
+          <g class="spin"><text class="glyphs"><textPath href="#zring2" textLength="630" lengthAdjust="spacing">${["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"].map(g=>g+"︎").join("  ✦  ")}  ✦  </textPath></text></g>
+        </svg>
+        <img src="img/crystal-ball.webp" alt="" loading="lazy" decoding="async">
+        <div class="mist"><div class="core" style="--beat:2.4s"></div><div class="ask-flash" id="askFlash"></div>
+          <i style="left:30%;top:34%"></i><i style="left:62%;top:28%;animation-delay:-.9s"></i><i style="left:48%;top:58%;animation-delay:-1.7s"></i><i style="left:72%;top:62%;animation-delay:-.4s"></i></div>
+        <div class="ball-shine"></div>
+      </div></div>
+    </div>
+    <button class="btn" id="start2">${UI.hero.ask.cta}</button>
+  </section>`, true);
+  const go = () => { trackCustom("QuizStart"); S.step=0; viewStep(); };
+  document.getElementById("start").onclick = go;
+  document.getElementById("start2").onclick = go;
+  askOrb();
+}
+
+/* Questions drift in from the edges on a slow spiral, shrink, blur and dissolve into the ball, which flashes.
+   Runs only while the stage is on screen; stops by itself when the view changes; static under reduced motion. */
+function askOrb(){
+  const stage = document.getElementById("askStage"); if (!stage) return;
+  const qs = UI.hero.ask.qs, flash = document.getElementById("askFlash"), crystal = stage.querySelector(".crystal");
+  let bag = [], timer = null, alive = true;
+  const nextQ = () => { if (!bag.length) bag = qs.slice().sort(() => Math.random() - .5); return bag.pop(); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) {
+    [[50,9],[22,24],[78,24],[50,93]].forEach(([x,y],k) => stage.insertAdjacentHTML("beforeend", `<span class="wisp still" style="left:${x}%;top:${y}%">${esc(qs[k])}</span>`));
+    return;
+  }
+  let side = 0;
+  const spawn = () => {
+    if (!alive || !document.body.contains(stage)) { alive = false; clearInterval(timer); return; }
+    const W = stage.clientWidth, H = stage.clientHeight, sr = stage.getBoundingClientRect(), cr = crystal.getBoundingClientRect();
+    const cx = cr.left - sr.left + cr.width * .506, cy = cr.top - sr.top + cr.height * .386;   // centre of the sphere
+    const el = document.createElement("span"); el.className = "wisp"; el.textContent = nextQ(); stage.appendChild(el);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    // start on a ring around the ball, alternating left / right / top so they never pile up on one side
+    side = (side + 1) % 3;
+    const ang = side === 0 ? (-150 + Math.random()*50) : side === 1 ? (-30 - Math.random()*50) : (-115 + Math.random()*50);
+    const a = ang * Math.PI / 180, rx = W * .5, ry = H * .5;
+    let sx = cx + Math.cos(a) * rx, sy = cy + Math.sin(a) * ry * .95;
+    sx = Math.min(W - w/2 - 12, Math.max(w/2 + 12, sx)); sy = Math.min(H - h - 6, Math.max(h/2 + 4, sy));
+    const dir = Math.cos(a) < 0 ? 1 : -1, tw = dir * (28 + Math.random()*22) * Math.PI / 180;   // swirl angle
+    const mx = cx + ((sx - cx) * Math.cos(tw) - (sy - cy) * Math.sin(tw)) * .5, my = cy + ((sx - cx) * Math.sin(tw) + (sy - cy) * Math.cos(tw)) * .5;
+    const T = (x, y, s) => `translate(${x}px,${y}px) translate(-50%,-50%) scale(${s})`;
+    const anim = el.animate([
+      { transform: T(sx, sy + 10, .92), opacity: 0, filter: "blur(6px)" },
+      { transform: T(sx, sy, 1), opacity: 1, filter: "blur(0px)", offset: .2 },
+      { transform: T((sx+mx)/2, (sy+my)/2, .95), opacity: 1, filter: "blur(0px)", offset: .5 },
+      { transform: T(mx, my, .62), opacity: .85, filter: "blur(.5px)", offset: .78 },
+      { transform: T(cx, cy, .12), opacity: 0, filter: "blur(4px)" }
+    ], { duration: 5600, easing: "cubic-bezier(.4,0,.7,.55)", fill: "forwards" });
+    anim.onfinish = () => { el.remove(); if (flash){ flash.classList.remove("on"); void flash.offsetWidth; flash.classList.add("on"); } };
+  };
+  const start = () => { if (!timer && alive){ spawn(); timer = setInterval(spawn, 1700); } };
+  const stop = () => { clearInterval(timer); timer = null; };
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: .15 }).observe(stage);
+  else start();
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : (document.body.contains(stage) && start()));
 }
 
 function viewStep(){

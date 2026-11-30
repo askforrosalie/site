@@ -70,6 +70,15 @@ const UI = {
     hi: "Hola, soy Rosalie.",
     aiNote: "Tarotista",
     intro: "He echado las cartas sobre todo tipo de preguntas de amor: quien se fue, quien se quedó, quien nunca se atrevió a decirlo en voz alta. No te voy a decir lo que tienes que hacer. Te voy a contar lo que muestran las cartas, y tú sabrás lo que significa.",
+    ask: {
+      eyebrow: "La bola de Rosalie",
+      title: "Lo que más le preguntan a Rosalie",
+      sub: "Cada noche le llegan preguntas como estas. La tuya también puede leerse en las cartas.",
+      cta: "Hacer mi pregunta",
+      qs: ["¿Todavía piensa en mí?", "¿Me ama de verdad?", "¿Va a volver?", "¿Siente lo mismo que yo?", "¿Es la persona correcta?",
+           "¿Por qué se alejó?", "¿Me extraña?", "¿Tenemos futuro juntos?", "¿Qué siente por mí ahora?", "¿Debo escribirle?",
+           "¿Me está siendo sincero?", "¿Cuándo llegará el amor?", "¿Lo nuestro tiene arreglo?", "¿Piensa en otra persona?"]
+    },
     how: [["Cuéntame", "de ti y de esa persona que no se te va de la cabeza"], ["Elige", "tres cartas de la baraja"], ["Descubre", "lo que siente, lo que los bloquea y hacia dónde va"]]
   },
   cont: "Continuar", month: "Mes", day: "Día", back: "Atrás",
