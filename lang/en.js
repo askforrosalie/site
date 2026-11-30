@@ -109,7 +109,7 @@ const UI = {
     readingOnly: "This reading only", fullReading: "Your full reading",
     adviceItem: "Rosalie's advice for your question",
     unlock: "Unlock this reading",
-    fine: "One-time payment. No subscription. No trial that turns into a charge.<br>For entertainment and self-reflection.",
+    fine: "One-time payment · No subscription",
     devUnlock: "Preview the unlocked reading (test only)"
   },
   emailLabel: "Your email", emailPh: "you@email.com", emailErr: "Please check your email address.",

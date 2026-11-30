@@ -109,7 +109,7 @@ const UI = {
     readingOnly: "Solo esta lectura", fullReading: "Tu lectura completa",
     adviceItem: "El consejo de Rosalie para tu pregunta",
     unlock: "Desbloquear esta lectura",
-    fine: "Pago único. Sin suscripción. Sin periodo de prueba que se convierta en cobro.<br>Para entretenimiento y reflexión personal.",
+    fine: "Pago único · Sin suscripción",
     devUnlock: "Ver la lectura desbloqueada (solo pruebas)"
   },
   emailLabel: "Tu email", emailPh: "tu@email.com", emailErr: "Revisa tu dirección de email, por favor.",
