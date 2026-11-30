@@ -8,15 +8,21 @@
 <title>Ask Rosalie</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Elige 3 cartas del tarot y descubre lo que dicen de tu vida amorosa. Pago único, sin suscripción.">
+<link rel="icon" href="img/icon/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/icon/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0716">
 <link rel="preload" as="image" href="img/crystal-ball.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Karla:wght@400;500;700&display=swap">
 <!--
-  META PIXEL: paste your Pixel base code here (replace YOUR_PIXEL_ID).
-  The funnel calls fbq('track', ...) automatically if fbq exists:
-  ViewContent (quiz start), QuizComplete (custom, quiz done), Lead (email given, before the reveal),
-  InitiateCheckout (checkout click). The checkout opens with the email and name prefilled.
+  META PIXEL: set CONFIG.pixelId in the script below; the base code loads itself (PageView included).
+  The funnel calls fbq('track', ...) automatically:
+  Standard events ViewContent (page open) and InitiateCheckout (checkout tap) come from the Lab panel
+  script at the end of <body> (browser + CAPI with the same event_id, so Meta dedupes). This page only
+  adds Lead (email given) and custom QuizStart / QuizComplete / CheckoutClick. Purchase comes from the
+  panel too (Hotmart webhook -> CAPI). The checkout opens with the email and name prefilled.
 -->
 <style>
 /* Layout: one narrow candlelit column, like a reader's table seen from above; each funnel step replaces the last. */
@@ -275,10 +281,20 @@ const CONFIG = {
   // Prices, currency and checkout links are per market: see MARKET in lang/<language>.js
   askEmail: true,            // ask for the email before checkout (prefills Hotmart, enables remarketing)
   leadWebhook: "",           // URL that receives each lead as JSON (n8n, Google Apps Script, CRM). Empty = not sent anywhere
+  pixelId: "",               // Meta dataset (pixel) ID of THIS offer. Empty = no pixel
   showDevUnlock: false       // set to false before going live
 };
 /* ================================================================ */
 
+/* ---------- Meta Pixel (standard base code, loaded only when CONFIG.pixelId is set) ---------- */
+if (CONFIG.pixelId) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq("init", CONFIG.pixelId); fbq("track", "PageView");
+}
+/* advanced matching: once we have the email, re-init so the Pixel hashes it (SHA-256) and sends it with later events */
+const matchUser = () => { try { if (window.fbq && CONFIG.pixelId && S.email) fbq("init", CONFIG.pixelId, { em: S.email.toLowerCase(), fn: (S.u||"").toLowerCase() }); } catch(e){} };
 const $app = document.getElementById("app");
 const track = (ev, data) => { try { if (window.fbq) fbq("track", ev, data || {}); } catch (e) {} };
 const trackCustom = (ev, data) => { try { if (window.fbq) fbq("trackCustom", ev, data || {}); } catch (e) {} };
@@ -329,7 +345,7 @@ function viewHero(){
       ${UI.hero.how.map(([t,d])=>`<div><strong>${t}</strong>${d}</div>`).join("")}
     </div>
   </section>`);
-  document.getElementById("start").onclick = () => { track("ViewContent",{content_name:"quiz_start"}); S.step=0; viewStep(); };
+  document.getElementById("start").onclick = () => { trackCustom("QuizStart"); S.step=0; viewStep(); };
 }
 
 function viewStep(){
@@ -529,8 +545,8 @@ function paywallHTML(){
 function bindPaywall(){
   const l = document.getElementById("buyL"), r = document.getElementById("buyR");
   const go = (el, kind, value) => { if (!el) return; el.onclick = (e) => {
-    if (!CONFIG.askEmail) { track("InitiateCheckout",{content_name:kind,value,currency:MARKET.currency}); return; }
-    if (S.email) { el.setAttribute("href", withBuyer(el.getAttribute("href"))); track("InitiateCheckout",{content_name:kind,value,currency:MARKET.currency}); return; }
+    if (!CONFIG.askEmail) { trackCustom("CheckoutClick",{content_name:kind,value,currency:MARKET.currency}); return; }
+    if (S.email) { el.setAttribute("href", withBuyer(el.getAttribute("href"))); trackCustom("CheckoutClick",{content_name:kind,value,currency:MARKET.currency}); return; }
     e.preventDefault(); emailGate(el.getAttribute("href"), kind, value);
   }; };
   go(l, "lifetime", MARKET.value.lifetime); go(r, "reading", MARKET.value.reading);
@@ -584,8 +600,8 @@ function emailGate(href, kind, value){
     const v = inp.value.trim();
     if (!EMAIL_RE.test(v)) { err.hidden = false; inp.focus(); return; }
     S.email = v; S.optin = document.getElementById("gOpt").checked; saveReading();
-    sendLead(kind);
-    track("InitiateCheckout",{content_name:kind,value,currency:MARKET.currency});
+    matchUser(); sendLead(kind);
+    trackCustom("CheckoutClick",{content_name:kind,value,currency:MARKET.currency});
     const b = document.getElementById("gGo"); b.disabled = true; b.textContent = UI.gate.opening;
     location.href = withBuyer(href);
   };
@@ -615,7 +631,7 @@ function viewEmail(){
     const v = inp.value.trim();
     if (!EMAIL_RE.test(v)) { err.hidden = false; inp.focus(); return; }
     S.email = v; S.optin = document.getElementById("eOpt").checked; saveReading();
-    sendLead("lead"); track("Lead",{content_name:"reading_email"});
+    matchUser(); sendLead("lead"); track("Lead",{content_name:"reading_email"});
     viewReveal();
   };
   inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
@@ -750,5 +766,7 @@ function route(){ if (location.hash === "#reading") viewFull(); else viewHero();
 window.addEventListener("hashchange", route);
 route();
 </script>
+<!-- Lab panel: visits, checkout tagging (xcod) and ViewContent/InitiateCheckout via CAPI. Same key for every language page. -->
+<script async src="https://painel.labofertas.com/api/lp/script?k=d8f5e49e2821e727132111ae4138a1b7"></script>
 </body>
 </html>
