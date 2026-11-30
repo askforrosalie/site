@@ -8,7 +8,7 @@ const MARKET = {
   value: { reading: 11.11, lifetime: 29.99 },          // se envía al Pixel de Meta
   prices: { reading: "11,11 €", readingNote: "11:11 · pide un deseo", lifetime: "29,99 €", competitor: "14,99 € al mes" },
   checkout: {                                           // página de gracias de Hotmart: https://askforrosalie.com/es/#reading
-    reading:  "https://pay.hotmart.com/M108729666L",
+    reading:  "https://pay.hotmart.com/M108729666L?checkoutMode=10",
     lifetime: "https://pay.hotmart.com/REPLACE_LIFETIME_CODE_ES"
   }
 };
