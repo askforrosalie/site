@@ -16,6 +16,44 @@ const MARKET = {
 /* ---------- textos de la interfaz ---------- */
 const UI = {
   tag: "Tarot del amor",
+  legal: {
+    nav: "Información", close: "Cerrar", contact: "Contacto", email: "canarimtech@gmail.com",
+    pages: [
+      { id: "sobre", link: "Sobre", title: "Sobre", body: [
+        "Rosalie es una tarotista creada con IA. Es un personaje, no una persona real.",
+        "Las lecturas son para entretenimiento y reflexión personal. No predicen el futuro ni son consejo de ningún tipo. Debes ser mayor de 18 años para comprar.",
+        "Lectura completa con Rosalie: {price}, pago único. Sin suscripción ni periodo de prueba que se convierta en cobro. Reembolsos: escribe a soporte en un plazo de 15 días."
+      ]},
+      { id: "privacidad", link: "Privacidad", title: "Política de privacidad", body: [
+        "## Qué datos usamos",
+        "Solo lo que escribes en tu lectura: tu nombre, el nombre de la otra persona, las fechas de cumpleaños, tus respuestas y tu email.",
+        "## Dónde se guardan",
+        "Tu lectura se guarda en tu propio navegador, en este dispositivo. No creamos ninguna cuenta.",
+        "## Para qué los usamos",
+        "Para hacer tu lectura y abrir el pago con tu email ya escrito. Si marcas la casilla, también para escribirte con la carta del amor del día; puedes darte de baja cuando quieras.",
+        "## Pago",
+        "El pago lo procesa Cakto Commerce OÜ (Estonia), que es el vendedor responsable de la compra. Nosotros nunca vemos ni guardamos los datos de tu tarjeta.",
+        "## Medición y anuncios",
+        "Usamos el píxel de Meta y una herramienta propia de medición para saber qué anuncios funcionan. Envían datos de la visita y, si nos diste tu email, una versión cifrada (hash) de él, nunca el email en texto.",
+        "## Tus derechos",
+        "Puedes pedir el acceso, la corrección o el borrado de tus datos escribiendo a {email}. Para borrar la lectura de este dispositivo, borra los datos del sitio en tu navegador."
+      ]},
+      { id: "terminos", link: "Términos", title: "Términos y condiciones", body: [
+        "## El servicio",
+        "Ask Rosalie ofrece lecturas de tarot del amor hechas con inteligencia artificial, para entretenimiento y reflexión personal. Las cartas salen al azar, como en una tirada de verdad.",
+        "## Sin garantía de resultados",
+        "Las lecturas no predicen el futuro ni garantizan ningún resultado, y no sustituyen el consejo de un profesional.",
+        "## Edad",
+        "Debes ser mayor de 18 años para comprar.",
+        "## Precio y pago",
+        "La lectura completa cuesta {price}, en un único pago. Sin suscripción ni cargos posteriores. El checkout muestra el total en tu moneda, con impuestos y tarifa de servicio incluidos.",
+        "## Acceso",
+        "Tu lectura completa se abre justo después del pago, en el mismo navegador donde elegiste tus cartas.",
+        "## Reembolsos",
+        "Tienes 15 días de garantía. Escribe a {email} con el email que usaste en la compra y te devolvemos el dinero."
+      ]}
+    ]
+  },
   footer: [
     "Rosalie es una tarotista creada con IA. Es un personaje, no una persona real.",
     "Las lecturas son para entretenimiento y reflexión personal. No predicen el futuro ni son consejo de ningún tipo. Debes ser mayor de 18 años para comprar.",

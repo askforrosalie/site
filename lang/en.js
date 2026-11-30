@@ -16,6 +16,44 @@ const MARKET = {
 /* ---------- interface text ---------- */
 const UI = {
   tag: "Love tarot",
+  legal: {
+    nav: "Information", close: "Close", contact: "Contact", email: "canarimtech@gmail.com",
+    pages: [
+      { id: "about", link: "About", title: "About", body: [
+        "Rosalie is an AI tarot reader. She is a character, not a real person.",
+        "Readings are for entertainment and self-reflection. They don't predict the future and aren't advice of any kind. You must be 18 or older to buy.",
+        "Full reading with Rosalie: {price}, one-time payment. No subscription, no trial that turns into a charge. Refunds: write to support within 15 days."
+      ]},
+      { id: "privacy", link: "Privacy", title: "Privacy policy", body: [
+        "## What we use",
+        "Only what you type into your reading: your name, the other person's name, birthdays, your answers and your email.",
+        "## Where it's kept",
+        "Your reading is saved in your own browser, on this device. We don't create an account.",
+        "## What for",
+        "To make your reading and open checkout with your email already filled in. If you tick the box, also to send you Rosalie's love card of the day; unsubscribe anytime.",
+        "## Payment",
+        "Payment is processed by Cakto Commerce OÜ (Estonia), the merchant of record. We never see or store your card details.",
+        "## Measurement and ads",
+        "We use the Meta pixel and our own measurement tool to learn which ads work. They send visit data and, if you gave us your email, a hashed version of it, never the plain email.",
+        "## Your rights",
+        "You can ask to access, correct or delete your data by writing to {email}. To delete the reading from this device, clear this site's data in your browser."
+      ]},
+      { id: "terms", link: "Terms", title: "Terms and conditions", body: [
+        "## The service",
+        "Ask Rosalie offers AI-made love tarot readings for entertainment and self-reflection. Cards are drawn at random, like a real spread.",
+        "## No guaranteed outcomes",
+        "Readings don't predict the future or guarantee any outcome, and they don't replace professional advice.",
+        "## Age",
+        "You must be 18 or older to buy.",
+        "## Price and payment",
+        "The full reading costs {price}, paid once. No subscription, no later charges. Checkout shows the total in your currency, with taxes and service fee included.",
+        "## Access",
+        "Your full reading opens right after payment, in the same browser where you picked your cards.",
+        "## Refunds",
+        "You have a 15-day guarantee. Write to {email} with the email you used to buy and we'll refund you."
+      ]}
+    ]
+  },
   footer: [
     "Rosalie is an AI tarot reader. She is a character, not a real person.",
     "Readings are for entertainment and self-reflection. They do not predict the future and are not advice of any kind. You must be 18+ to purchase.",

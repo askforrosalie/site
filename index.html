@@ -255,7 +255,15 @@ select.field{appearance:none;background-image:linear-gradient(45deg,transparent 
 
 .buyline{color:var(--fg);font-size:.82rem}
 .buyline a{color:var(--gold);font-weight:700}
-footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:.75rem;color:var(--mist);display:flex;flex-direction:column;gap:6px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:10px;font-size:.78rem;color:var(--mist);display:flex;flex-direction:column;gap:6px}
+.footlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+.footlinks a{color:var(--mist);text-decoration:none;padding:12px 8px;min-height:44px;display:inline-flex;align-items:center}
+.footlinks a:hover,.footlinks a:focus-visible{color:var(--fg,#f4eef7);text-decoration:underline}
+.legal-card{gap:8px;max-width:520px}
+.legal-card h3{font-size:1.3rem;padding-right:36px}
+.legal-card h4{font-size:.95rem;margin:10px 0 0;color:#f2c97b;font-family:inherit;font-weight:700}
+.legal-card p{font-size:.88rem;line-height:1.55;color:var(--mist);margin:0}
+.legal-card a{color:#f2c97b}
 .dev{margin-top:10px;font-size:.75rem;color:#8c819b;text-align:center}
 .fade{animation:fade .45s ease both}
 @keyframes fade{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -765,14 +773,35 @@ function viewFull(){
 
 /* ---------- boot ---------- */
 document.getElementById("tag").textContent = UI.tag;
-document.getElementById("foot").innerHTML = UI.footer.map(t=>`<p>${t}</p>`).join("");
-/* visible purchase line (Hotmart review requires a buy button on the sales page; also clear price info for the EU) */
-if (!/REPLACE_/.test(MARKET.checkout.reading)) {
-  document.getElementById("foot").insertAdjacentHTML("afterbegin", `<p class="buyline">${UI.buyLine(MARKET.prices.reading)} <a id="footBuy" href="${checkoutURL(MARKET.checkout.reading)}">${UI.buy}</a></p>`);
-  const fb = document.getElementById("footBuy");
-  fb.onclick = () => { if (S.email) fb.setAttribute("href", withBuyer(fb.getAttribute("href"))); trackCustom("CheckoutClick",{content_name:"reading_footer",value:MARKET.value.reading,currency:MARKET.currency}); };
+/* footer: links only (About, Privacy, Terms, Contact). The disclaimers live inside "About", in a sheet. */
+const LEGAL = UI.legal, LEGAL_IDS = LEGAL.pages.map(p => p.id);
+const legalText = s => s.replace("{price}", MARKET.prices.reading).replace(/\{email\}/g, `<a href="mailto:${LEGAL.email}">${LEGAL.email}</a>`);
+document.getElementById("foot").innerHTML =
+  `<nav class="footlinks" aria-label="${LEGAL.nav}">${LEGAL.pages.map(p => `<a href="#${p.id}" data-legal="${p.id}">${p.link}</a>`).join("")}<a href="mailto:${LEGAL.email}">${LEGAL.contact}</a></nav>`;
+function openLegal(id){
+  const p = LEGAL.pages.find(x => x.id === id); if (!p) return;
+  const old = document.getElementById("legal"); if (old) old.remove();
+  const back = document.activeElement;
+  document.body.insertAdjacentHTML("beforeend", `<div class="gate" id="legal" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+    <div class="gate-card legal-card fade">
+      <button class="gate-x" id="lX" aria-label="${LEGAL.close}">&times;</button>
+      <h3 id="lTitle">${p.title}</h3>
+      ${p.body.map(s => s.startsWith("## ") ? `<h4>${s.slice(3)}</h4>` : `<p>${legalText(s)}</p>`).join("")}
+    </div></div>`);
+  const box = document.getElementById("legal");
+  const close = () => { box.remove(); document.removeEventListener("keydown", onKey); if (LEGAL_IDS.includes(location.hash.slice(1))) history.replaceState(null, "", location.pathname + location.search); if (back && back.focus) back.focus(); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  box.onclick = e => { if (e.target === box) close(); };
+  document.getElementById("lX").onclick = close;
+  setTimeout(() => document.getElementById("lX").focus(), 50);
 }
-function route(){ if (location.hash === "#reading") viewFull(); else viewHero(); }
+document.querySelectorAll("[data-legal]").forEach(a => a.onclick = e => { e.preventDefault(); openLegal(a.dataset.legal); });
+function route(){
+  const h = location.hash.slice(1);
+  if (LEGAL_IDS.includes(h)) { if (!$app.innerHTML) viewHero(); openLegal(h); return; }   /* askforrosalie.com/es/#privacidad opens the policy over the page */
+  if (h === "reading") viewFull(); else viewHero();
+}
 window.addEventListener("hashchange", route);
 route();
 </script>
