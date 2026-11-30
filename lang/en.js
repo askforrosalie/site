@@ -17,7 +17,7 @@ const MARKET = {
 const UI = {
   tag: "Love tarot",
   legal: {
-    nav: "Information", close: "Close", contact: "Contact", email: "canarimtech@gmail.com",
+    nav: "Information", close: "Close", contact: "Contact", email: "contact@askforrosalie.com",
     pages: [
       { id: "about", link: "About", title: "About", body: [
         "Rosalie is an AI tarot reader. She is a character, not a real person.",

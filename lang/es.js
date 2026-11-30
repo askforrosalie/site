@@ -17,7 +17,7 @@ const MARKET = {
 const UI = {
   tag: "Tarot del amor",
   legal: {
-    nav: "Información", close: "Cerrar", contact: "Contacto", email: "canarimtech@gmail.com",
+    nav: "Información", close: "Cerrar", contact: "Contacto", email: "contact@askforrosalie.com",
     pages: [
       { id: "sobre", link: "Sobre", title: "Sobre", body: [
         "Rosalie es una tarotista creada con IA. Es un personaje, no una persona real.",
