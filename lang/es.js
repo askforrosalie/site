@@ -537,3 +537,27 @@ const REVEAL = {
 UI.pay.hidden = "Lo más importante de tu respuesta sigue oculto.";
 UI.pay.speak = q => `Dos cartas y el consejo de Rosalie responden a tu pregunta: “${q}”`;
 UI.pay2.answerKicker = "Tu pregunta";
+
+/* ---------- v5: mención del Ritual 17:17 en la página de resultado (localhost) ----------
+   Nombre y gancho por situación (los mismos 6 rituales de es/ritual/). Sin precio. Opcional en el pago; el regalo 11:11 es el que va incluido. */
+const RM_ID = (s, q) =>
+  s === "Terminamos" ? (q === "¿Debería pasar la página?" ? "cierre" : "puerta") :
+  s === "Estamos juntos, pero algo no va bien" ? "chispa" :
+  s === "Es complicado" ? "eleccion" :
+  s === "Nos estamos conociendo" ? "conexion" :
+  s === "Estamos casados" ? "vinculo" : "puerta";
+const RM = {
+  puerta:   { n:"Ritual de la Puerta Abierta",         g:"es lo que haces esta misma semana para dejar de esperar a ciegas. Se escribe con el nombre de {h} y con tu pregunta." },
+  cierre:   { n:"Ritual para Soltar y Cerrar el Ciclo", g:"es lo que haces para dejar de cargar con lo que ya te dio todo lo que podía darte. Se escribe con el nombre de {h} y con tu pregunta." },
+  chispa:   { n:"Ritual para Reavivar la Chispa",       g:"es lo que haces para que lo que está callado entre {h} y tú empiece a salir. Se escribe con tu pregunta, no con una fórmula genérica." },
+  eleccion: { n:"Ritual de la Elección",                g:"es lo que haces para dejar de quedarte en el medio y decidir tú, no esperar a que decida {h}. Se escribe con tu pregunta." },
+  conexion: { n:"Ritual de la Conexión",                g:"es lo que haces para que lo que sienten deje de ser una duda. Se escribe con el nombre de {h} y con tu pregunta." },
+  vinculo:  { n:"Ritual para Blindar el Vínculo",       g:"es lo que haces para volver a sentirse cerca dentro de su propia casa. Se escribe con tu pregunta y con el nombre de {h}." }
+};
+UI.rm = {
+  eyebrow: "El paso siguiente · opcional",
+  lead: q => `La lectura te muestra lo que hay. Para «${q}», el`,
+  tail: "Siete noches, 17 minutos cada una, a las 17:17: vela, palabras y pasos exactos.",
+  opt: "En el pago puedes añadirlo a tu lectura. No es el regalo 11:11: ese ya va incluido.",
+  line: n => `En el pago puedes añadir, si quieres, el <b>${n} 17:17</b>. El regalo 11:11 ya va incluido.`
+};

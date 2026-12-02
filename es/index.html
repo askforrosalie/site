@@ -269,6 +269,13 @@ body.has-sticky .wrap{padding-bottom:110px}
 .answer .q{display:block;font:600 .68rem/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
 .tease{font-size:1.04rem;line-height:1.5;color:#fff;font-weight:500}
 .tease .cut{color:var(--gold);font-weight:700;letter-spacing:.1em}
+/* v5: mención del Ritual 17:17 */
+.mention{border:1px solid #f2c97b55;background:linear-gradient(100deg,#ffd98a12,#f7a6c912,#c7a2ff12)}
+.mention h3 span.t{background:var(--glow);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mention .gold{color:var(--gold)}
+.mention .optnote{font-size:.9rem;color:var(--mist);margin:2px 0 0}
+.optritual{font-size:.88rem;line-height:1.4;color:var(--mist);margin:10px 0 0;text-align:center}
+.optritual b{color:var(--gold);font-weight:600}
 /* paywall */
 .pay{display:flex;flex-direction:column;gap:12px;border:1px solid #f2c97b66;border-radius:20px;padding:20px;background:linear-gradient(165deg,#3a1d63e6,#1a0f33e6 60%,#0f2a40e6);box-shadow:0 0 60px #9d6bff33;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .plan{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#0b0716cc}
@@ -661,6 +668,7 @@ function viewReveal(){
       <article class="rcard locked"><p class="eyebrow">${UI.adviceTitle}</p>
         <p class="tease">${fill(revealQ().T)} «${esc(firstWords(fill(ADVICE[S.q]||ADVICE[FALLBACK_Q]), 9))}<span class="cut"> …</span>»</p>
         <div class="lockbox"><p class="txt">${fill(ADVICE[S.q]||ADVICE[FALLBACK_Q])}</p><button class="lockbtn" data-lock="consejo">${UI.pay2.unlockAdvice}</button></div></article>
+      ${ritualMention()}
     </div>`);
   const cards = $app.querySelectorAll(".picks .card");
   cards.forEach((el,i)=> setTimeout(()=>{ el.classList.add("flip"); setTimeout(()=>sparkle(el), 450); }, 500 + i*900));
@@ -689,6 +697,7 @@ function observeViews(){
   const once = (el, ev, th) => { if (!el) return; const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { trackCustom(ev); io.disconnect(); } }, { threshold: th }); io.observe(el); };
   once(document.querySelector("#pay .plan"), "PriceBlockView", 0.5);
   once(document.getElementById("buyR"), "CTAView", 1);
+  once(document.getElementById("rm1717"), "RitualMentionView", 0.5);
 }
 
 function checkoutURL(base){
@@ -697,6 +706,14 @@ function checkoutURL(base){
   const s = out.toString(); return s ? base + (base.includes("?")?"&":"?") + s : base;
 }
 
+function ritualMention(){
+  const id = RM_ID(S.s, S.q), r = RM[id];
+  return `<article class="rcard mention" id="rm1717"><p class="eyebrow">${UI.rm.eyebrow}</p>
+    <h3><span class="t">${r.n} 17:17</span></h3>
+    <p>${UI.rm.lead(qShown())} <b class="gold">${r.n} 17:17</b> ${fill(r.g)}</p>
+    <p>${UI.rm.tail}</p>
+    <p class="optnote">${UI.rm.opt}</p></article>`;
+}
 function paywallHTML(){
   const lp = localPrice();
   return `<section class="pay" id="pay">
@@ -714,6 +731,7 @@ function paywallHTML(){
       <ul><li>${posLabel(1)}</li><li>${posLabel(2)}</li><li>${UI.pay.adviceItem}</li><li class="gift">✦ ${UI.pay2.bonus}</li></ul>
       <a class="btn${CONFIG.showLifetime?" ghost":""}" id="buyR" href="${checkoutURL(MARKET.checkout.reading)}" style="text-align:center;text-decoration:none">${CONFIG.showLifetime?UI.pay.unlock:UI.pay2.cta}</a>
       <p class="fine">${UI.pay2.instant}</p>
+      <p class="optritual">${UI.rm.line(RM[RM_ID(S.s, S.q)].n)}</p>
     </div>
     <p class="anchor">${UI.pay2.anchor}</p>
     <div class="guar"><span class="ico" aria-hidden="true">✦</span><span>${UI.pay2.guarantee}</span></div>
