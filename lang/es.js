@@ -358,3 +358,182 @@ const STEPS = [
   {k:"q",  type:"choice", q:"¿Qué es lo que más quieres que te respondan las cartas?", opts:() => QUESTIONS[S.s] || DEFAULT_QUESTIONS},
   {k:"f",  type:"choice", q:"¿Cómo está hoy tu corazón?", opts:["Con esperanza","Con dudas","Con el corazón herido","Con ansiedad","Con ganas de ver claro"]}
 ];
+
+/* ---------- paywall v2 (localhost, 02/12/2026) ---------- */
+/* Total final por país, leído en el checkout de Cakto el 02/12/2026 (1 pago, tarifa e impuestos incluidos).
+   Cambia con el tipo de cambio: revisar cada semana. País sin dato = se muestra el precio en dólares con el aviso de impuestos. */
+MARKET.local = {
+  MX: { total: "MXN 311", note: "Total final en pesos, con IVA y tarifa incluidos" },
+  ES: { total: "15,06 €", note: "Total final en euros, con IVA y tarifa incluidos" },
+  CL: { total: "CLP 16.654", note: "Total final en pesos chilenos, en 1 pago, con IVA y tarifa incluidos" },
+  UY: { total: "UYU 558", note: "Total final en pesos uruguayos, en 1 pago, con tarifa incluida" },
+  CR: { total: "₡6.046", note: "Total final en colones, con tarifa incluida" },
+  PA: { total: "US$ 12,10", note: "Total final, con tarifa de servicio incluida" },
+  PR: { total: "US$ 12,10", note: "Total final, con tarifa de servicio incluida" }
+};
+MARKET.fallbackNote = "+ tarifa e impuestos de tu país. Verás el total exacto en tu moneda antes de pagar.";
+/* zona horaria del móvil -> país (sin llamadas externas) */
+MARKET.tz = {
+  "America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX",
+  "America/Ciudad_Juarez":"MX","America/Ojinaga":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX",
+  "Europe/Madrid":"ES","Atlantic/Canary":"ES","Africa/Ceuta":"ES",
+  "America/Santiago":"CL","America/Punta_Arenas":"CL","Pacific/Easter":"CL",
+  "America/Montevideo":"UY","America/Costa_Rica":"CR","America/Panama":"PA","America/Puerto_Rico":"PR"
+};
+
+UI.pay2 = {
+  sticky: p => `Desbloquear mis 2 cartas · ${p}`,
+  unlockCard: "Desbloquear esta carta",
+  unlockAdvice: "Desbloquear el consejo",
+  title: "Tu lectura completa",
+  cta: "Desbloquear mis 2 cartas",
+  items: ["La carta de lo que se interpone entre ustedes", "La carta de hacia dónde va esto", "El consejo de Rosalie para tu pregunta"],
+  itemsFn: (a, b) => [a, b, "El consejo de Rosalie para tu pregunta"],
+  bonus: "<b>Regalo:</b> el ritual 11:11 de Rosalie para pedir tu deseo en el amor",
+  anchor: "Las apps de tarot suelen cobrar una suscripción cada mes. Aquí pagas una sola vez, sin suscripción.",
+  guarantee: "<b>Garantía de 15 días.</b> Si tu lectura no te dice nada, escríbenos y te devolvemos el dinero.",
+  instant: "Se abre aquí mismo en cuanto termines de pagar.",
+  proofPh: "[PLACEHOLDER para o Vini: 2 depoimentos reais de compradoras, com autorização, ou o número real de leituras feitas. Só aparece no localhost.]",
+  moreFree: "Hay más en esta carta. La lees completa al desbloquear tu lectura."
+};
+UI.ritual = {
+  eyebrow: "Tu regalo",
+  title: "El ritual 11:11 de Rosalie",
+  intro: "Para cuando quieras pedirle algo al amor. Hazlo con calma, en un momento solo para ti.",
+  steps: [
+    "Cuando veas las 11:11 en el reloj, de día o de noche, detente y respira hondo tres veces.",
+    "Piensa en {h} y escribe tu deseo en una sola frase, en presente, como si ya estuviera pasando.",
+    "Léelo en voz baja, guarda el papel o la nota en tu teléfono y vuelve a leerlo cada noche durante 11 días."
+  ],
+  close: "Es un ritual para darte un momento de calma y claridad. Lo que pase después lo decides tú."
+};
+
+/* ---------- v3: teaser y respuesta POR PREGUNTA del quiz (localhost, 02/12/2026) ----------
+   REVEAL[pregunta] = { L: apertura de dolor (carta gratis), p2/p3: [inicio, final] de las cartas 2 y 3, T: apertura del consejo }
+   Regla de entrega: el teaser muestra solo "inicio" + «…»; la lectura pagada muestra "inicio final" (mismo texto, completo).
+   Cero promesa de resultado: las frases hablan de lo que muestran las cartas, nunca de lo que va a pasar seguro. */
+const REVEAL = {
+"¿Está perdiendo el interés en mí?": {
+  L:"Preguntas esto porque algo ya cambió: menos mensajes, menos ganas, menos presencia. Esa duda no te deja dormir, y las cartas no vinieron a calmarla, vinieron a responderla.",
+  p2:["Hay una razón concreta por la que esto se enfrió, y no es la que te repites por las noches. La carta la señala con una sola idea, y es que","{h} dejó de sentirse visto y no supo decirlo, así que lo dijo con silencios. Lo que tú lees como desinterés es, en parte, una distancia que nadie frenó a tiempo."],
+  p3:["La última carta muestra adónde lleva esto si nada cambia. No es el final que temes ni el que esperas, y lo más incómodo es que depende de algo que","todavía no has hecho tú. La carta marca un punto de decisión cercano: o se habla de frente, o el enfriamiento se vuelve costumbre."],
+  T:"Rosalie sabe qué hacer cuando alguien se enfría, y no es perseguir ni fingir que no pasa nada. Empieza así:"},
+"¿Me está ocultando algo?": {
+  L:"Esa sensación de que algo no cuadra no nace de la nada: una pausa rara, una respuesta a medias, un teléfono boca abajo. Las cartas vinieron a mirar justo ahí.",
+  p2:["Lo que {h} se está callando tiene nombre, y la carta lo roza sin esconderse. No es tan grande como tu cabeza lo pintó a las 3 de la mañana, pero tampoco es","nada. Es algo que {h} calla por miedo a tu reacción, no por falta de cariño, y mientras siga callado va a seguir pesando entre ustedes."],
+  p3:["Lo que puede salir a la luz está en la última carta, y llega antes de lo que crees. Cuando salga, lo que más va a doler no será el secreto en sí, sino","cómo lo descubras. Por eso la carta te pide que no esperes a que explote: tú puedes abrir esa puerta primero, y en tus términos."],
+  T:"Rosalie no te va a pedir que espíes ni que lo confrontes a ciegas. Te dice cómo sacar la verdad sin perder tu dignidad. Empieza así:"},
+"¿Todavía siente la chispa?": {
+  L:"Antes bastaba una mirada. Ahora hay rutina, cansancio y silencios cómodos que dan miedo. Preguntas por la chispa porque sientes que la tuya espera a que la de {h} responda.",
+  p2:["Algo está apagando la chispa, y no es falta de amor. La carta señala una costumbre que los fue convirtiendo en compañeros de casa sin que lo decidieran:","dejaron de sorprenderse. {h} ya no sabe qué parte de ti es nueva, y tú tampoco sabes qué parte de {h} sigue viva debajo de la rutina."],
+  p3:["La carta final responde lo que de verdad te importa: si la chispa puede volver. Dice que hay brasa, pero que no se enciende sola,","se enciende cuando uno de los dos rompe el guion primero. La carta insiste en que no tiene por qué ser {h}: puedes ser tú."],
+  T:"Rosalie te dice cómo prender de nuevo lo que está dormido, y lo primero que pide es algo que casi nadie hace. Empieza así:"},
+"¿Qué está pasando de verdad en esta relación?": {
+  L:"Ya no te alcanzan las medias verdades, ni siquiera las que te cuentas a ti misma. Preguntas qué pasa de verdad porque la versión de siempre dejó de sostenerse, y las cartas no suavizan nada.",
+  p2:["Debajo de lo que se ve hay otra historia, y la carta la dice sin rodeos:","lo que está roto no es lo que discuten, es lo que ninguno de los dos se atreve a poner sobre la mesa. Las peleas son la excusa. Lo de fondo es una necesidad que lleva meses sin respuesta."],
+  p3:["Hacia dónde van ya está decidido a medias, y la carta muestra por quién. Hay un camino que se forma mientras los dos esperan, y el que no elige","termina eligiendo igual, por omisión. La carta advierte que el tiempo de dejar las cosas en el aire se está acabando."],
+  T:"Rosalie te dice qué hacer con esa verdad antes de que el desgaste decida por ustedes. Empieza así:"},
+"¿Qué debería hacer ahora?": {
+  L:"No viniste por curiosidad. Viniste porque estás justo entre esperar y actuar, y cada día sin decidir pesa más. Las cartas no te dan permiso, te dan dirección.",
+  p2:["Lo que te frena no es {h}, es el miedo a equivocarte. La carta lo dice sin adornos:","llevas tiempo esperando una señal clara para moverte, y esa señal no va a llegar. Lo único que cambió es cuánto te cuesta seguir esperando."],
+  p3:["Tu próximo paso está en la última carta, y es más pequeño y más concreto de lo que esperas. No es una gran declaración ni un ultimátum:","es una sola acción para los próximos días que cambia lo que {h} ve de ti y lo que tú ves en ti. La carta te dice qué hacer y qué evitar."],
+  T:"Rosalie te dice cuál es ese primer paso y qué error evitar esta semana. Empieza así:"},
+"¿Qué siente de verdad por mí?": {
+  L:"Te agota adivinar lo que siente {h}: un día cerca, otro distante, y ninguna respuesta clara. Para eso están las cartas, para decir lo que {he} no dice.",
+  p2:["Hay algo que {h} siente por ti y no dice, y la carta lo muestra sin disfraz. No es indiferencia, y tampoco es lo que necesitas oír:","es un sentimiento que existe y está atascado detrás del miedo a lo que implicaría elegirte. Ese miedo, no la falta de cariño, es lo que te mantiene en el limbo."],
+  p3:["Esos sentimientos van hacia un punto de quiebre, y la última carta lo muestra. O {h} se atreve a poner nombre a lo que siente, o","la confusión se vuelve su forma de quedarse sin quedarse. La carta no promete que {h} elija, solo que no va a poder seguir en medio mucho más."],
+  T:"Rosalie te dice cómo saber la verdad sin rogar por ella. Empieza así:"},
+"¿Hay otra persona de por medio?": {
+  L:"Esa pregunta no sale de la nada, sale de un detalle que no te cuadró. Tu intuición ya levantó la mano, y las cartas vinieron a mirar quién más hay en esta historia.",
+  p2:["Las cartas muestran una presencia más en esto, y no siempre es una persona. Puede ser un recuerdo, una excusa o una versión de {h} que no se ha ido,","y esa presencia es lo que te hace sentir que compites sin saber contra qué. La carta no da nombres, pero deja claro que no estás imaginando el tercer lugar en la mesa."],
+  p3:["Lo que todo esto significa para ti es lo que de verdad importa, y la última carta es dura: estás tolerando algo que no deberías tolerar,","y la pregunta ya no es solo quién más hay, sino cuánto tiempo más vas a aceptar la duda. La carta te pide decidir cuánta claridad necesitas para quedarte."],
+  T:"Rosalie te dice cómo salir de la duda con una respuesta clara en la mano, y qué preguntar para conseguirla. Empieza así:"},
+"¿Me elegirá algún día?": {
+  L:"Esperar a que te elija desgasta. Cada «pronto» que escuchaste pesa más que el anterior. Preguntas si algún día llegará tu turno, y las cartas no van a mentirte para que te sientas mejor.",
+  p2:["Lo que frena a {h} tiene nombre, y la carta no lo suaviza:","no es falta de tiempo ni de ocasión, es que {h} no ha decidido pagar el precio de elegirte. Mientras no lo pague, es probable que siga dándote lo justo para que no te vayas."],
+  p3:["¿Te elegirá {h}? La última carta responde con una condición, no con un sí ni un no:","elegirte depende de que {h} deje de tener comodidad sin compromiso. La carta muestra qué cambia cuando tú dejas de estar disponible en las mismas condiciones."],
+  T:"Rosalie te dice qué hacer para que dejar de esperar sea tu decisión y no tu derrota. Empieza así:"},
+"¿Hacia dónde va esto de verdad?": {
+  L:"Meses de «veamos qué pasa» y sigues sin saber qué eres en su vida. Preguntas hacia dónde va esto porque la ambigüedad ya cobra intereses.",
+  p2:["Lo que lo complica todo es algo que ninguno de los dos quiere nombrar primero:","{h} y tú quieren cosas distintas del mismo vínculo, y se turnan para fingir que no. La carta muestra el punto exacto donde las expectativas se cruzaron mal."],
+  p3:["La carta final dice hacia dónde va esto de verdad, y no es hacia donde lo has estado imaginando. Si nada cambia, esto se queda donde está, y","quedarse donde está también es una respuesta. La carta muestra qué pasa si alguien pone una condición clara, y qué pasa si nadie lo hace."],
+  T:"Rosalie te dice qué pregunta hacer para que esto deje de ser «complicado» y tenga nombre. Empieza así:"},
+"¿Todavía piensa en mí?": {
+  L:"No es orgullo ni obsesión: necesitas saber si sigues en su cabeza como {he} en la tuya. Preguntas esto a deshoras, y las cartas no te van a decir lo que quieres oír, te van a decir lo que hay.",
+  p2:["Lo que todavía los une es más fuerte de lo que ninguno admite, y la carta lo señala:","hay una conversación que se quedó a medias, y ese pendiente es el hilo que no se corta. {h} puede no escribirte, pero lo no dicho sigue ocupando lugar."],
+  p3:["Hacia dónde va esto ahora lo dice la última carta, y trae algo que te va a sacudir:","el silencio no dura para siempre. La carta marca un momento, no un día exacto, en el que {h} puede sentir el impulso de acercarse, y lo que tú hagas con ese momento lo cambia todo."],
+  T:"Rosalie te dice cómo prepararte para ese momento sin perseguir a nadie. Empieza así:"},
+"¿Se arrepiente de haberme dejado ir?": {
+  L:"Quieres saber si ya se dio cuenta de lo que perdió. Esa pregunta duele porque implica que tú sí te diste cuenta. Las cartas miran su lado de la historia, el que nadie te cuenta.",
+  p2:["De qué se arrepiente {h} no es solo del final, es de algo más concreto:","una cosa que dijo o dejó de decir, y que repasa más de lo que admitiría. La carta señala el momento exacto que {h} cambiaría si pudiera volver atrás."],
+  p3:["Lo que llega después del arrepentimiento decide si esto vuelve o se cierra, y la última carta es directa:","el arrepentimiento solo no trae a nadie de vuelta, hace falta valor, y la carta dice si {h} lo tiene. También dice qué te toca a ti si ese valor no aparece."],
+  T:"Rosalie te dice cómo protegerte mientras {h} decide, para que su arrepentimiento no te cueste más a ti. Empieza así:"},
+"¿Volverá?": {
+  L:"Cada vez que suena el teléfono lo piensas. Preguntas si volverá porque esperar sin saber es peor que cualquier respuesta. Las cartas no te van a dar falsas esperanzas, te van a dar lo que ven.",
+  p2:["Lo que mantiene lejos a {h} no es el orgullo ni otra persona. La carta lo señala con una sola palabra, y esa palabra es","miedo: miedo a volver y que no sea igual, miedo a que lo recibas con reproche, miedo a fallarte otra vez. Mientras ese miedo no se afloje, la distancia se queda."],
+  p3:["¿Puede volver a abrirse esta puerta? La última carta responde, y la respuesta tiene letra pequeña:","hay camino de vuelta, pero no es el mismo por el que se fue. La carta dice qué tendría que cambiar para que volver tenga sentido, y qué no deberías aceptar para que vuelva."],
+  T:"Rosalie te dice qué hacer mientras tanto, y la primera frase es la que menos quieres leer. Empieza así:"},
+"¿Ya está con otra persona?": {
+  L:"Esa pregunta te ronda cada vez que ves una historia o un mensaje sin responder. No preguntas por curiosidad, preguntas para prepararte. Las cartas miran sin que tengas que espiar.",
+  p2:["Quién hay en su energía es lo que te quita el sueño, y la carta no lo esconde: no habla de un nombre, habla de","un vacío que {h} intenta llenar. Lo que llene ese vacío no es lo mismo que tuvieron, y la carta explica la diferencia entre compañía y conexión."],
+  p3:["Lo que esto significa para ti es lo que más duele y lo que más libera. La última carta dice algo que casi nadie quiere oír:","saber si hay alguien no cambia tu valor, pero sí cuánta energía vas a seguir gastando mirando hacia atrás. La carta muestra qué ocurre el día que dejas de vigilar."],
+  T:"Rosalie te dice cómo cortar la costumbre de mirar sus redes antes de que te consuma. Empieza así:"},
+"¿Debería pasar la página?": {
+  L:"Estás entre soltar y esperar, y las dos opciones duelen. Preguntas si deberías pasar la página porque ya no puedes seguir como estás. Las cartas no te empujan, te enseñan qué te sigue atando.",
+  p2:["Lo que necesitas soltar no es a {h}, es la versión de la historia que sigues contándote:","la que dice que si hubieras hecho algo distinto, todo seguiría igual. La carta señala ese relato como la verdadera ancla, más fuerte que cualquier recuerdo."],
+  p3:["Lo que te espera del otro lado de soltar aparece en la última carta, y no es lo que imaginas:","no es otra persona, es tu propia paz recuperando espacio. La carta muestra cómo se siente ese espacio y cuánto tarda en llegar si empiezas hoy, y no cuando {h} te dé permiso."],
+  T:"Rosalie te dice cómo empezar a soltar sin tener que olvidar nada. Empieza así:"},
+"¿Siente lo mismo que yo?": {
+  L:"Das señales y lees las suyas con lupa, porque necesitas saber si tu entusiasmo es compartido o si lo estás viviendo tú solo. Las cartas vinieron a leer su lado.",
+  p2:["Lo que {h} no dice sobre ti es más claro que lo que dice, y la carta lo lee:","hay interés, pero con el freno puesto. Algo le hace medir cada paso, y esa prudencia no es frialdad, es miedo a que esto sea más grande de lo que se permitió esperar."],
+  p3:["Hacia dónde va esto lo dice la última carta con una frase que cambia la lectura:","lo que sientan ya no se decide por sentimientos, se decide por quién se atreve a dar el primer paso explícito. La carta marca qué pasa si lo das tú y qué pasa si los dos esperan."],
+  T:"Rosalie te dice cómo averiguar lo que siente {h} sin regalar tu orgullo. Empieza así:"},
+"¿Está hablando con alguien más?": {
+  L:"Notaste que a veces desaparece, o que responde distinto, y la duda ya hizo ruido. Preguntas si habla con alguien más porque todavía no tienes derecho a reclamar, pero sí a saber.",
+  p2:["Quién más hay en escena es lo que te carcome, y la carta responde sin rodeos:","{h} tiene la atención repartida, no por maldad, sino porque no ha decidido nada contigo. Mientras nada esté definido, para {h} todo está permitido, y esa es la parte que te toca mirar."],
+  p3:["Lo que esto significa para ti está en la última carta, y es una advertencia:","no puedes ganar una competencia que {h} no ha declarado. La carta muestra qué cambia si pones una pregunta clara sobre la mesa y cómo reacciona quien sí quiere quedarse."],
+  T:"Rosalie te dice cómo preguntarlo sin sonar a reclamo y sin quedarte con la duda. Empieza así:"},
+"¿Querrá hacerlo oficial?": {
+  L:"Estás en esa zona donde todo parece pareja menos el nombre. Preguntas si querrá hacerlo oficial porque cada semana sin etiqueta se siente como una respuesta.",
+  p2:["Lo que frena el siguiente paso no es falta de ganas, y la carta lo explica:","{h} le teme a perder su libertad más de lo que le teme a perderte, y mientras eso no cambie, lo informal le resulta cómodo. Esa comodidad es el verdadero freno."],
+  p3:["¿Llegará a ser oficial? La última carta responde con una condición, no con un sí:","depende de que dejes de pedirlo con indirectas y lo digas claro, una sola vez. La carta muestra qué cambia entonces y cómo se reconoce, en la respuesta de {h}, si de verdad quiere."],
+  T:"Rosalie te dice cómo plantearlo una sola vez, sin presionar y sin quedarte esperando. Empieza así:"},
+"¿Va en serio conmigo?": {
+  L:"Hay detalles que ilusionan y detalles que preocupan, y ya no sabes cuáles pesan más. Preguntas si va en serio porque no quieres invertir sentimientos en alguien que está de paso.",
+  p2:["Lo que frena a {h} se ve en cómo te trata cuando no hay público ni ganas de lucirse:","te incluye en sus mensajes, pero no en sus planes. Esa diferencia entre estar presente y estar involucrado es lo que la carta pone bajo la luz."],
+  p3:["Hasta dónde puede llegar esto lo dice la última carta, y su mensaje es práctico:","llega hasta donde {h} te haga lugar en su vida real, con su gente y su tiempo. La carta señala qué señales concretas confirmarían que va en serio y cuáles son humo."],
+  T:"Rosalie te dice qué mirar en los próximos días para saber de una vez si va en serio. Empieza así:"},
+"¿Sigue enamorad{o} de mí?": {
+  L:"Después de tantos años, la duda duele más porque no puedes preguntarla en voz alta sin miedo a la respuesta. Las cartas la preguntan por ti.",
+  p2:["Lo que se interpuso entre ustedes no fue un día ni una pelea, fue el desgaste de las cosas pequeñas:","los gestos que dejaron de hacerse, las preguntas que dejaron de hacerse, el «luego lo hablamos» repetido cien veces. La carta muestra que lo que hay debajo sigue ahí, esperando que alguien lo vuelva a mirar."],
+  p3:["Hacia dónde va este amor lo dice la última carta, con una advertencia y una esperanza juntas:","el amor largo no muere de golpe, se apaga por abandono. La carta marca qué lo mantiene vivo todavía y cuál es el gesto que {h} espera de ti sin saber cómo pedirlo."],
+  T:"Rosalie te dice qué hacer esta semana para despertar lo que hay debajo, sin hacer un drama. Empieza así:"},
+"¿Me es fiel?": {
+  L:"Preguntar esto en un matrimonio cuesta, porque la sospecha ya es una herida. Las cartas no vienen a acusar a nadie: vienen a que dejes de dar vueltas en la oscuridad.",
+  p2:["Lo que ven las cartas sobre la confianza es incómodo de leer:","algo entre ustedes dejó de decirse con claridad, y donde falta claridad la duda crece sola. La carta habla de confianza dañada, no de pruebas, y señala dónde empezó a agrietarse."],
+  p3:["Lo que les espera depende de una conversación que los dos llevan aplazando. La última carta muestra","qué pasa si la tienes tú con calma y con verdad, y qué pasa si sigues cargándola en silencio. Lo segundo cuesta más, y la carta lo deja claro."],
+  T:"Rosalie te dice cómo plantear esa conversación sin acusar y sin quedarte con la duda. Empieza así:"},
+"¿Qué desea en secreto?": {
+  L:"Después de años, una persona puede ser la que mejor conoces y la que más te sorprende. Preguntas qué desea en secreto porque sientes que hay un capítulo suyo que nunca te contaron.",
+  p2:["Lo que {h} esconde no es un secreto oscuro, es un deseo pequeño que dejó de mencionar:","algo que quería y se calló para no complicar la rutina, hasta acostumbrarse a no pedirlo. La carta muestra la forma de ese deseo, y es más cercana a ti de lo que imaginas."],
+  p3:["Cómo llega ese deseo hasta ti es lo que dice la última carta, y es una invitación:","{h} no lo va a pedir primero, espera que lo notes y lo ofrezcas. La carta señala el gesto que abre esa puerta, y por qué un solo gesto vale más que mil conversaciones."],
+  T:"Rosalie te dice cómo preguntarlo para que {h} se anime a contarlo. Empieza así:"},
+"¿Está nuestro matrimonio sobre terreno firme?": {
+  L:"Hay matrimonios que se caen por una tormenta y otros por años de grietas pequeñas. Preguntas si el tuyo está firme porque algo en casa suena a hueco.",
+  p2:["Dónde están las grietas lo dice la carta con una precisión incómoda:","no están en las discusiones grandes, están en lo que ya no se comparte. Dos vidas paralelas que se cruzan en la cocina, y una conversación pendiente que hace más ruido que cualquier pelea."],
+  p3:["Hacia dónde va tu matrimonio lo dice la última carta con una frase que conviene leer despacio:","el terreno se puede reforzar, pero solo si los dos lo saben. La carta marca dos cosas concretas que sostienen un matrimonio en esta etapa y una que lo debilita si se sigue ignorando."],
+  T:"Rosalie te dice qué reforzar primero antes de que las grietas decidan por ustedes. Empieza así:"},
+"¿Cómo volvemos a sentirnos cerca?": {
+  L:"Viven bajo el mismo techo y a veces se sienten a kilómetros. Preguntas cómo volver a la cercanía porque extrañas lo que eran, no a otra persona.",
+  p2:["Lo que los separa no es falta de cariño, es falta de espacio para el cariño:","trabajo, cansancio, pendientes. La carta señala un hábito concreto que fue ocupando el lugar de la pareja sin que nadie lo decidiera, y que se puede deshacer."],
+  p3:["El camino de vuelta aparece en la última carta, y es más corto de lo que parece:","empieza con un gesto pequeño y repetido, no con un gran viaje ni una conversación eterna. La carta muestra cuál es ese gesto y cuánto tarda en notarse del otro lado."],
+  T:"Rosalie te dice cuál es el primer ritual para volver a acercarse, y por qué conviene empezar hoy. Empieza así:"},
+"*": {
+  L:"Si preguntaste esto es porque ya no puedes seguir sin saberlo. Las cartas no vinieron a calmarte, vinieron a responderte.",
+  p2:["Lo que se interpone entre ustedes tiene nombre, y la carta lo señala sin rodeos:","es lo que ninguno de los dos se ha atrevido a decir en voz alta, y mientras siga sin decirse va a seguir pesando."],
+  p3:["La última carta muestra hacia dónde va esto, y no es lo que has estado imaginando:","el rumbo se define en los próximos días, y depende más de lo que tú hagas que de lo que {h} diga."],
+  T:"Rosalie te dice qué hacer con esto, sin rodeos. Empieza así:"}
+};
+UI.pay.hidden = "Lo más importante de tu respuesta sigue oculto.";
+UI.pay.speak = q => `Dos cartas y el consejo de Rosalie responden a tu pregunta: “${q}”`;
+UI.pay2.answerKicker = "Tu pregunta";
