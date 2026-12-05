@@ -1,0 +1,14 @@
+/* Ajustes da /it/ de trabalho (a /it-original/ não carrega este arquivo) */
+.uhh-tst-badge{display:flex;align-items:center;justify-content:center;color:#fff;cursor:default}
+.uhh-tst-badge svg{width:36px;height:36px;display:block}
+@media (max-width:640px){.uhh-tst-badge svg{width:34px;height:34px}}
+.uhh-pf-ph{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9);cursor:default}
+.uhh-pf-ph svg{width:56px;height:56px}
+
+/* Esteira do carrossel de depoimentos: contínua, sem snap (o snap pulava), só bolinhas */
+.uhh-tst-track.is-esteira{scroll-snap-type:none;-webkit-overflow-scrolling:touch}
+.uhh-tst-track.is-esteira .uhh-tst-card{scroll-snap-align:none}
+.uhh-tst-dots{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;min-height:20px}
+.uhh-tst-dot{appearance:none;-webkit-appearance:none;box-sizing:content-box;border:0;margin:0;padding:8px;width:8px;height:8px;border-radius:50%;background:transparent;cursor:default;display:inline-flex;align-items:center;justify-content:center}
+.uhh-tst-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3;display:block;transition:opacity .2s,transform .2s}
+.uhh-tst-dot.is-on::after{opacity:1;transform:scale(1.25);background:var(--t-gold,#A67C2A)}

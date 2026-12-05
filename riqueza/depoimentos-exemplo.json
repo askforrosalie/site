@@ -1,0 +1,407 @@
+{
+ "_leggimi": "TROCAR ANTES DE PUBLICAR. Camada de exemplos da prévia local. attivo=false (ou apagar este arquivo e js/depoimentos-exemplo.js) volta ao copy-it.tsv publicável. Fonte dos exemplos: copy/depoimentos-exemplo-it.tsv (78 ids). Fotos: rode _build/sync_fotos_depoimentos.py.",
+ "attivo": true,
+ "stato": "v6-heygen aplicada em /it/ e /it-claro/ (sufixo -v6), incluindo IMG18.webp novo. IMG01-a/b e IMG15 mantidos. Não se usou IMG18-composto.webp nem overlay da v4. Exemplos do Copywriter (depoimentos-exemplo-it.tsv SHA 51008f3e). Prévia local, nada publicado.",
+ "etichette": {
+  "verificata": "Recensione verificata",
+  "stella": "★"
+ },
+ "carrossel": [
+  {
+   "imagem": "IMG02",
+   "foto": "assets/it-depo-IMG02-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B02",
+    "name": "S02-B03"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG02.webp"
+  },
+  {
+   "imagem": "IMG03",
+   "foto": "assets/it-depo-IMG03-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B04",
+    "name": "S02-B05"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG03.webp"
+  },
+  {
+   "imagem": "IMG04",
+   "foto": "assets/it-depo-IMG04-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B06",
+    "name": "S02-B07"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG04.webp"
+  },
+  {
+   "imagem": "IMG05",
+   "foto": "assets/it-depo-IMG05-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B08",
+    "name": "S02-B09"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG05.webp"
+  },
+  {
+   "imagem": "IMG06",
+   "foto": "assets/it-depo-IMG06-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B10",
+    "name": "S02-B11"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG06.webp"
+  },
+  {
+   "imagem": "IMG07",
+   "foto": "assets/it-depo-IMG07-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B12",
+    "name": "S02-B13"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG07.webp"
+  },
+  {
+   "imagem": "IMG08",
+   "foto": "assets/it-depo-IMG08-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B14",
+    "name": "S02-B15"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG08.webp"
+  },
+  {
+   "imagem": "IMG09",
+   "foto": "assets/it-depo-IMG09-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B16",
+    "name": "S02-B17"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG09.webp"
+  },
+  {
+   "imagem": "IMG10",
+   "foto": "assets/it-depo-IMG10-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B18",
+    "name": "S02-B19"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG10.webp"
+  },
+  {
+   "imagem": "IMG11",
+   "foto": "assets/it-depo-IMG11-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B20",
+    "name": "S02-B21"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG11.webp"
+  },
+  {
+   "imagem": "IMG12",
+   "foto": "assets/it-depo-IMG12-v6.webp",
+   "alt": "Foto del profilo",
+   "stelle": 5,
+   "ids": {
+    "quote": "S02-B22",
+    "name": "S02-B23"
+   },
+   "foto_pubblicato": null,
+   "_foto_origem": "v6-heygen/IMG12.webp"
+  }
+ ],
+ "cards": [
+  {
+   "imagem": "IMG13",
+   "foto": "assets/it-depo-IMG13-v6.webp",
+   "alt": "Donna sulla porta di casa con le chiavi in mano",
+   "stelle": 5,
+   "ids": {
+    "badge": "S11-B03",
+    "quote": "S11-B04",
+    "name": "S11-B05",
+    "loc": "S11-B06"
+   },
+   "foto_pubblicato": "assets/it-depo-IMG13-v6.webp",
+   "alt_pubblicato": "Donna sulla porta di casa con le chiavi in mano",
+   "_foto_origem": "v6-heygen/IMG13.webp"
+  },
+  {
+   "imagem": "IMG14",
+   "foto": "assets/it-depo-IMG14-v6.webp",
+   "alt": "Mani che aprono un portafoglio di pelle sul tavolo",
+   "stelle": 5,
+   "ids": {
+    "badge": "S11-B07",
+    "quote": "S11-B08",
+    "name": "S11-B09",
+    "loc": "S11-B10"
+   },
+   "foto_pubblicato": "assets/it-depo-IMG14-v6.webp",
+   "alt_pubblicato": "Mani che aprono un portafoglio di pelle sul tavolo",
+   "_foto_origem": "v6-heygen/IMG14.webp"
+  },
+  {
+   "imagem": "IMG15",
+   "foto": "assets/it-depo-IMG15-v6.webp",
+   "alt": "Messaggio ricevuto sul telefono",
+   "stelle": 5,
+   "ids": {
+    "badge": "S11-B11",
+    "quote": "S11-B12",
+    "name": "S11-B13",
+    "loc": "S11-B14"
+   },
+   "foto_reuso_ate_existir": "IMG20",
+   "foto_pubblicato": "assets/it-depo-IMG20-v6.webp",
+   "alt_pubblicato": "Mani con un mazzo di chiavi sul tavolo",
+   "_foto_origem": "mantido (atual) IMG15"
+  },
+  {
+   "imagem": "IMG16",
+   "foto": "assets/it-depo-IMG16-v6.webp",
+   "alt": "Donna a colazione in cucina, con sguardo sereno",
+   "stelle": 5,
+   "ids": {
+    "badge": "S11-B15",
+    "quote": "S11-B16",
+    "name": "S11-B17",
+    "loc": "S11-B18"
+   },
+   "foto_pubblicato": "assets/it-depo-IMG16-v6.webp",
+   "alt_pubblicato": "Donna a colazione in cucina, con sguardo sereno",
+   "_foto_origem": "v6-heygen/IMG16.webp"
+  },
+  {
+   "imagem": "IMG17",
+   "foto": "assets/it-depo-IMG17-v6.webp",
+   "alt": "Mano e tazzina di caffè su un tavolino di marmo",
+   "stelle": 5,
+   "ids": {
+    "badge": "S11-B19",
+    "quote": "S11-B20",
+    "name": "S11-B21",
+    "loc": "S11-B22"
+   },
+   "foto_pubblicato": "assets/it-depo-IMG17-v6.webp",
+   "alt_pubblicato": "Mano e tazzina di caffè su un tavolino di marmo",
+   "_foto_origem": "v6-heygen/IMG17.webp"
+  },
+  {
+   "imagem": "IMG18",
+   "foto": "assets/it-depo-IMG18-v6.webp",
+   "alt": "Messaggio ricevuto sul telefono",
+   "stelle": 5,
+   "ids": {
+    "badge": "S11-B23",
+    "quote": "S11-B24",
+    "name": "S11-B25",
+    "loc": "S11-B26"
+   },
+   "foto_reuso_ate_existir": "IMG13",
+   "foto_pubblicato": "assets/it-depo-IMG13-v6.webp",
+   "alt_pubblicato": "Donna sulla porta di casa con le chiavi in mano",
+   "_foto_origem": "v6-heygen/IMG18.webp (tela gerada junto, sem colagem v4)"
+  },
+  {
+   "imagem": "IMG19",
+   "foto": "assets/it-depo-IMG19-v6.webp",
+   "alt": "Volto illuminato dalla luce del mattino alla finestra",
+   "stelle": 5,
+   "ids": {
+    "badge": "S11-B27",
+    "quote": "S11-B28",
+    "name": "S11-B29",
+    "loc": "S11-B30"
+   },
+   "foto_pubblicato": "assets/it-depo-IMG19-v6.webp",
+   "alt_pubblicato": "Volto illuminato dalla luce del mattino alla finestra",
+   "_foto_origem": "v6-heygen/IMG19.webp"
+  },
+  {
+   "imagem": "IMG20",
+   "foto": "assets/it-depo-IMG20-v6.webp",
+   "alt": "Mani con un mazzo di chiavi sul tavolo",
+   "stelle": 5,
+   "ids": {
+    "badge": "S11-B31",
+    "quote": "S11-B32",
+    "name": "S11-B33",
+    "loc": "S11-B34"
+   },
+   "foto_pubblicato": "assets/it-depo-IMG20-v6.webp",
+   "alt_pubblicato": "Mani con un mazzo di chiavi sul tavolo",
+   "_foto_origem": "v6-heygen/IMG20.webp"
+  }
+ ],
+ "pubblicato": {
+  "S02-B02": "Non crea ricchezza dal nulla. Libera il denaro che ti spetta e che oggi si perde in mille piccole falle: la paura, la vergogna, le spese che non hai scelto tu. Alle 3:33 apro il rito e quelle falle cominciano a chiudersi.",
+  "S02-B03": "Il rituale",
+  "S02-B04": "Le 3:33 sono l'ora in cui il mondo dorme e niente ti distrae. È allora che accendo la candela e comincio il rito, ogni volta, senza eccezioni.",
+  "S02-B05": "Le 3:33",
+  "S02-B06": "Non devi spiegarmi i tuoi debiti né giustificare niente. Mi bastano il tuo nome e la tua data di nascita. Il resto lo metto io nel rito, senza giudicarti, senza domande scomode, senza che nessuno lo sappia mai.",
+  "S02-B07": "Il nome",
+  "S02-B08": "Si accende una candela bianca, si guarda l'ora, si dice una frase. Tutto qui. Niente sacrifici, niente formule complicate. Dura pochi minuti, ma è il momento in cui smetti di aspettare i soldi a mani vuote e inizi a muoverti verso di loro, un passo alla volta.",
+  "S02-B09": "La candela",
+  "S02-B10": "Il rituale non finisce in una notte. Per sette giorni il tuo nome resta dentro il rito, e ogni giorno qualcosa si muove un po' di più. Sono piccoli cambiamenti, ripetuti nel tempo. Sono loro a cambiare il modo in cui tratti il denaro, e il modo in cui il denaro tratta te.",
+  "S02-B11": "Ogni notte",
+  "S02-B12": "Hai 60 giorni interi per vedere se qualcosa nella tua vita con i soldi comincia a muoversi. Se non senti nessun cambiamento, mi scrivi una semplice email e ti restituisco tutto, fino all'ultimo centesimo. Senza domande, senza moduli, senza spiegazioni, senza nessuna condizione nascosta. In questa storia il rischio lo corro io, non tu, e lo corro volentieri.",
+  "S02-B13": "La garanzia",
+  "S02-B14": "I blocchi con i soldi raramente sono una questione di capacità. Spesso sono abitudini di scarsità, frasi sentite in casa da bambini, una vergogna che nessuno ha mai nominato. Il rituale lavora proprio lì, dove il conto in banca non arriva.",
+  "S02-B15": "Il blocco",
+  "S02-B16": "Funziona se hai debiti, se hai perso il lavoro, se guadagni bene e non ti basta mai. Non conta da dove parti.",
+  "S02-B17": "Chi sei",
+  "S02-B18": "Non devi crederci. Basta lasciare che il rituale si compia e guardare cosa cambia intorno a te.",
+  "S02-B19": "Se dubiti",
+  "S02-B20": "I primi segnali, di solito, arrivano entro tre giorni: un pensiero più chiaro, un'idea, una porta che si apre.",
+  "S02-B21": "Il tempo",
+  "S02-B22": "Dico solo ciò che mostrano le carte. Il resto spetta a te.",
+  "S02-B23": "Rosalie, tarotista",
+  "S11-B03": "Mente lucida",
+  "S11-B04": "Alle 3:30 prepari il tuo lato del rito: telefono a faccia in giù, candela bianca accesa, un bicchiere d'acqua, una moneta davanti a te. Respiri tre volte. È già il primo cambiamento: per la prima volta, da settimane, non stai pensando ai conti per cinque minuti.",
+  "S11-B05": "Notte uno",
+  "S11-B06": "Ore 3:30",
+  "S11-B07": "Niente più notti in bianco",
+  "S11-B08": "Alle 3:31 scrivi su un foglio tutto ciò che temi di perdere e la cifra di cui hai bisogno, senza filtri e senza rileggere. Quello che resta sul foglio smette di girare nella tua testa alle tre di notte. È un gesto semplice: smetti di tenere tutto a mente.",
+  "S11-B09": "Notte uno",
+  "S11-B10": "Ore 3:31",
+  "S11-B11": "Le bollette non fanno più paura",
+  "S11-B12": "Alle 3:32 sollevi il bicchiere con due mani e pensi al denaro che entra e al denaro che esce, senza rabbia, con chiarezza. Dire ai conti «vi vedo e non vi temo» sembra poco, ma è il momento in cui smetti di scappare dai numeri e cominci a guardarli.",
+  "S11-B13": "Notte uno",
+  "S11-B14": "Ore 3:32",
+  "S11-B15": "Il denaro ti risponde",
+  "S11-B16": "Alle 3:33 in punto guardi l'ora, prendi la moneta con la mano sinistra, guardi la fiamma e dici tre volte, a voce alta, la frase del rito. Questo è il centro di tutto. Non c'è altro da fare né altro da credere. Una moneta, una fiamma, una frase, e il momento esatto in cui decidi che il denaro non è più il tuo nemico, ma qualcosa che ti risponde.",
+  "S11-B17": "Notte uno",
+  "S11-B18": "Ore 3:33",
+  "S11-B19": "Dire di no senza più colpa",
+  "S11-B20": "Alle 3:36 pieghi il foglio in tre parti e metti la moneta nel mezzo. Quel foglio contiene tutte le volte che hai detto «non posso permettermelo» prima ancora di provare. Chiudi quella pagina. Da stanotte ti concedi di dire sì a un'opportunità e di dire no a ciò che ti svuota, senza dover dare spiegazioni a nessuno, nemmeno a te. Il peso sulle spalle, a questo punto, è già più leggero di cinque minuti fa.",
+  "S11-B21": "Notte uno",
+  "S11-B22": "Ore 3:36",
+  "S11-B23": "Il coraggio di chiedere di più",
+  "S11-B24": "Alle 3:39 spegni la candela con le dita bagnate e dici: «Fatto. Non aspetto più a mani vuote.» Tieni il foglio con la moneta in un posto che vedi ogni giorno. Non guardi il saldo, per stanotte. Domani lo farai con un'altra faccia, e con più coraggio di chiedere.",
+  "S11-B25": "Notte uno",
+  "S11-B26": "Ore 3:39",
+  "S11-B27": "Una settimana di gesti piccoli che cambiano il modo in cui guardi il denaro",
+  "S11-B28": "Dalla seconda notte il rito si fa leggero: due minuti, sempre alle 3:33. Una notte accendi la candela e ripeti la tua frase. Un'altra scrivi una sola riga su ciò che hai sentito pensando ai soldi. Un'altra ancora bevi un bicchiere d'acqua in silenzio guardando fuori dalla finestra e ti chiedi che cosa faresti oggi se non avessi paura. E poi lo fai. Alla sesta notte rileggi tutto e sottolinei la parola che torna più spesso: è quella che pesa di più. Alla settima, chiudi il cerchio con una frase sola, detta a voce alta: «Adesso mi muovo io».",
+  "S11-B29": "Notti 2-7",
+  "S11-B30": "Ore 3:33",
+  "S11-B31": "Un'idea che arriva quando meno te l'aspetti",
+  "S11-B32": "Non sempre il segnale è un bonifico. A volte è un'idea sotto la doccia, una telefonata che rimandavi, il coraggio di rifare un preventivo. Il rito non decide cosa arriva: ti aiuta a riconoscerlo e a non lasciarlo sfuggire, quando passa.",
+  "S11-B33": "Ogni notte",
+  "S11-B34": "Un segnale"
+ },
+ "esempio": {
+  "S02-B02": "«Stavo per chiudere tutto. Il sesto giorno mi ha chiamato un cliente che non sentivo da due anni, senza che io gli avessi scritto. Voleva affidarmi il lavoro più grosso della mia carriera. In quel momento ho capito che qualcosa era cambiato.»",
+  "S02-B03": "Laura B.",
+  "S02-B04": "«Mi hanno tagliato le ore dopo 12 anni nella stessa azienda. Ero distrutta. L'ottavo giorno mi è arrivata un'offerta che valeva il doppio del mio vecchio stipendio.»",
+  "S02-B05": "Elena S.",
+  "S02-B06": "«Sono un'ingegnera e faccio fatica a credere a ciò che non posso vedere. Ma è successo qualcosa. Quattro giorni dopo, un vecchio socio mi ha richiamata per saldare un debito che davo per perso da tre anni. Quasi diecimila euro, in un solo bonifico.»",
+  "S02-B07": "Paola T.",
+  "S02-B08": "«Non ti mentirò: quando ho perso il lavoro ero a pezzi. Ho iniziato di domenica, senza credere davvero che potesse succedere qualcosa. Il mercoledì mi ha scritto un recruiter che non conoscevo. Mi ha detto che da giorni cercava proprio il mio profilo, e che avrebbe pagato quello che chiedevo.»",
+  "S02-B09": "Marta V.",
+  "S02-B10": "«Io e mio marito gestiamo un piccolo negozio da otto anni. Negli ultimi mesi non riuscivamo più a pagare i fornitori, e la banca aveva già mandato l'ultimo avviso. Ho fatto il rituale e, il settimo giorno, un grosso cliente ha ordinato per l'intero anno. Dopo otto anni di fatica, il conto per la prima volta non mi fa paura.»",
+  "S02-B11": "Valeria G.",
+  "S02-B12": "«Il mio socio mi aveva detto che voleva uscire e lasciarmi tutti i debiti. Nove anni di lavoro buttati. Ho fatto questo incantesimo e, nove giorni dopo, mi è arrivata una proposta di acquisto per l'azienda, quasi il triplo di quello che pensavo valesse. Qualcosa è cambiato, perché non mi sono mai sentita così sicura, così libera, così padrona della mia vita.»",
+  "S02-B13": "Monica F.",
+  "S02-B14": "«Ero in affitto da tre anni con il contratto in scadenza. Per sette mesi non ero riuscita a mettere da parte un euro. Cinque giorni dopo il rituale, il mio cliente più grande ha raddoppiato l'incarico. Quella sera ho respirato per la prima volta dopo mesi.»",
+  "S02-B15": "Roberta N.",
+  "S02-B16": "«L'ho raccontato alla mia migliore amica e ha pensato che mi stessi inventando tutto. Poi è successo lo stesso anche a lei, in tre giorni.»",
+  "S02-B17": "Cristina L.",
+  "S02-B18": "«Ero scettica. Anzi, più che scettica: pensavo che fossero tutte sciocchezze. Adesso non lo penso più.»",
+  "S02-B19": "Federica D.",
+  "S02-B20": "«Sono passati tre mesi e faccio ancora fatica a crederci. Ma è vero. Verissimo. Il denaro non mi è mai girato intorno così.»",
+  "S02-B21": "Simona M.",
+  "S02-B22": "«Non dubiterò mai più di una cosa del genere. Mai più.»",
+  "S02-B23": "Alessandra R.",
+  "S11-B03": "Debito saldato",
+  "S11-B04": "«Avevamo già ricevuto la lettera dell'avvocato. Il decreto ingiuntivo era in arrivo. Il settimo giorno ha chiamato un vecchio cliente: voleva saldare in una volta sola tutto ciò che ci doveva da due anni. Così, dal nulla. Senza nessun sollecito. Mi ha detto solo che si vergognava di aver aspettato tanto.»",
+  "S11-B05": "Chiara D.",
+  "S11-B06": "Milano, Italia",
+  "S11-B07": "Ha ricevuto tre offerte insieme",
+  "S11-B08": "«Mi avevano detto che la mia posizione sarebbe sparita. Io ho 51 anni e ho fatto il rituale piangendo, convinta di essere fuori dal mercato. L'ottavo giorno mi hanno richiamata dall'azienda. Il decimo avevo tre offerte sul tavolo, una più alta dell'altra. Per gli altri è fortuna. Io lo so.»",
+  "S11-B09": "Martina M.",
+  "S11-B10": "Roma, Italia",
+  "S11-B11": "Ha sbloccato 13 mesi di fatture",
+  "S11-B12": "«Non ricevevo un pagamento da tredici mesi. TREDICI MESI! Il quarto giorno, alle 2:11 di notte, mi è arrivata questa mail da Andrea: “Ti sembrerà una follia, ma ho trovato tutte le fatture e voglio pagarti oggi stesso.” Lunedì avevo tutto sul conto. Non ci credevo.»",
+  "S11-B13": "Rosa D.",
+  "S11-B14": "Napoli, Italia",
+  "S11-B15": "Ha estinto il mutuo",
+  "S11-B16": "«Avevo il pignoramento fissato per la fine del mese. Ho fatto il rituale senza credere che qualcosa potesse cambiare quella situazione. Il dodicesimo giorno, la banca ha congelato la procedura. Un'eredità di cui non sapevo nulla mi ha permesso di estinguere il mutuo. Non l'ho detto nemmeno ai miei. Adesso dormo tranquilla tutte le sere e non faccio altro che fare progetti. Per me, finalmente.»",
+  "S11-B17": "Lucia S.",
+  "S11-B18": "Torino, Italia",
+  "S11-B19": "Prima sono arrivati i piccoli segnali",
+  "S11-B20": "«Il cambiamento non è stato una scena da film. È successo poco alla volta. Prima è arrivato un pagamento che aspettavo da mesi. Tre giorni dopo mi ha scritto un cliente per chiedermi un preventivo. Poi mi ha chiesto se potevo seguire anche un secondo progetto. Sono passate tre settimane. Sto ancora prendendo le cose con calma, ma adesso il conto è sempre in positivo. È tutto vero.»",
+  "S11-B21": "Diana C.",
+  "S11-B22": "Bologna, Italia",
+  "S11-B23": "12 offerte in una sola mattina",
+  "S11-B24": "Il terzo giorno mi sono svegliata con 12 richieste di preventivo. Mail, messaggi e chiamate perse. Uno di loro, il più insistente, mi aveva scritto alle quattro di notte che voleva assolutamente lavorare con me. E pensare che prima potevo restare settimane senza una risposta!",
+  "S11-B25": "Silvia G.",
+  "S11-B26": "Firenze, Italia",
+  "S11-B27": "A 45 anni ha aperto l'attività che sognava: decollata in sei mesi",
+  "S11-B28": "«Ho 45 anni e per due anni ho lavorato come dipendente guardando il conto e chiedendomi per quanto tempo ancora avrei resistito. Notavo ogni scadenza, ogni rata in arrivo. Quando mi hanno licenziata, mi sono detta che in fondo l'avevo sempre saputo: una donna della mia età non avrebbe mai potuto ricominciare da zero. Ho fatto l'incantesimo piangendo, sentendomi una stupida. Sei giorni dopo mi ha scritto un ex collega con una proposta di società e un primo finanziamento. Sono passati quattro mesi. L'attività è partita e non si è più fermata. Ora guardo il conto come se fosse quello di un'altra persona.»",
+  "S11-B29": "Francesca P.",
+  "S11-B30": "Palermo, Italia",
+  "S11-B31": "Ora apro l'app della banca senza paura",
+  "S11-B32": "«Il rito non si limita a sbloccare il lavoro. Cambia il modo di vivere. Mi sono accorta che non controllo più il conto sei volte al giorno “solo per vedere se c'è ancora qualcosa”. Non mi lamento, ma consiglialo soltanto se sei pronta a cambiare davvero.»",
+  "S11-B33": "Sara B.",
+  "S11-B34": "Verona, Italia"
+ },
+ "esempio_html": {
+  "S02-B01": "Ho già eseguito questo rituale per 3.412 persone. Nel 94% dei casi, i soldi hanno ricominciato a muoversi entro pochi giorni:",
+  "S04-B01": "In 25 anni dedicati a questo dono, ho visto succedere tutto questo a 3.412 persone.",
+  "S04-B02": "✨ Ho visto persone sentirsi dire «Qui non c'è più posto per te»… e pochi giorni dopo era un'altra azienda a cercarle, offrendo il doppio dello stipendio.",
+  "S04-B03": "✨ Ho visto persone sentirsi dire il solito «Il fido non possiamo concederlo», proprio allo sportello della banca… e tre giorni dopo era la stessa banca a richiamarle per proporre loro un finanziamento, senza che nessuno glielo chiedesse.",
+  "S04-B04": "✨ Ho visto persone con ogni carta bloccata, ogni conto in rosso e ogni finanziatore che non rispondeva… e poi quegli stessi finanziatori richiamarle alle due di notte e mandare 17 proposte di fila, una più generosa dell'altra.",
+  "S04-B05": "✨ Ho visto soci andarsene da un giorno all'altro, lasciando debiti… e tornare pochi giorni dopo il rituale, più disposti e generosi di quando avevano firmato il primo contratto.",
+  "S07-B02": "Dopo aver eseguito questo rituale 3.412 volte, ho notato uno schema che si ripete in modo impressionante:",
+  "S07-B16": "Alcuni si presentano con un contratto già firmato. Altri richiamano di corsa, dimenticandosi perfino di aver detto di no.",
+  "S09-B25": "<strong>Da allora ho eseguito l'Incantesimo della Ricchezza Irresistibile 3.412 volte.</strong>",
+  "S11-B01": "Persone vere · Messaggi veri",
+  "S11-B02": "Cosa è successo dopo che Rosalie ha eseguito il rituale per loro",
+  "S12-B09": "Se sono riuscita a portare avanti questa missione per 25 anni, è perché metto tutta la mia anima e tutta la mia energia in ogni rituale. E in ogni situazione che una persona mi affida.",
+  "S12-B12": "Ancora oggi parlo quotidianamente con persone che ho aiutato per la prima volta molti anni fa.",
+  "S12-B13": "Anche dopo che i loro debiti sono spariti.",
+  "S12-B14": "Anche dopo che hanno aperto la loro attività e costruito una vita serena. Continuiamo a scambiarci messaggi. E io continuo a guidare ognuna di loro.",
+  "S13-B04": "Imprenditori. Dirigenti. Mogli e figli di grandi industriali.",
+  "S13-B05": "Mi raccontavano di aver sentito parlare di me a una cena di beneficenza a Milano, in un albergo di lusso a Capri o in un circolo di golf sul Lago di Como.",
+  "S13-B07": "<strong><u>Queste persone mi pagavano migliaia di euro. E lo facevano volentieri.</u></strong>",
+  "S13-B08": "<strong><u>Perché era l'unica cosa che permetteva loro di ottenere la ricchezza che desideravano così tanto.</u></strong>",
+  "S13-B09": "La loro libertà.",
+  "S13-B10": "La loro sicurezza.",
+  "S13-B11": "I loro sogni.",
+  "S16-B11": "Il tempo non cancella un desiderio profondo di stare meglio. Lo lascia semplicemente addormentato, come una brace nascosta sotto la cenere. Basta una piccola scintilla perché il fuoco torni a divampare. Ho già visto persone eseguire questo rituale dopo sei mesi, due anni e perfino dieci anni di conti in rosso. E in tutti questi casi, poche notti dopo, qualcosa ha ricominciato ad attirare il denaro verso di loro."
+ },
+ "esempio_meta": {
+  "S00-B02": "Mi bastano il tuo nome e la tua data di nascita. E già stanotte il denaro che fuggiva potrebbe cominciare a tornare da te… Ho già eseguito questo rituale per 3.412 persone. Garanzia di rimborso di 60 giorni."
+ }
+}
