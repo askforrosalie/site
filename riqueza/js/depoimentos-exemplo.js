@@ -144,7 +144,7 @@
       var dt = Math.min(0.05, (now - last) / 1000)
       last = now
       if (!setW) medida()
-      var speed = stride > 0 ? stride / 3 : 40
+      var speed = stride > 0 ? stride / 4.8 : 25
       if (reduced) speed *= 0.6
       if (!hover && !drag && vis && setW > 0) {
         acc += speed * dt
