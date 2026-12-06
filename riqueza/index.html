@@ -26,6 +26,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png"/>
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png"/>
   <!-- /marca-icons -->
+<!-- Meta Pixel (mesmo da Ask Rosalie). Carrega imediatamente, sem aviso de cookies. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1013995347798278');
+fbq('track', 'PageView');
+</script>
 </head>
 <body>
 <div id="__nuxt">
@@ -1057,8 +1067,7 @@
 </div>
 </div>
 <div id="teleports"></div>
-<!-- Formulário antes do checkout (lead). Só abre se a oferta estiver com a captura ligada no dash;
-       desligada, os botões vão direto pro checkout como antes. -->
+<!-- Formulário antes do checkout (lead): abre ao clicar no botão de compra. Data de nascimento obrigatória. -->
 <div class="flk-ov" data-flick-lead="" hidden="" id="flk-ov">
 <div aria-labelledby="flk-t" aria-modal="true" class="flk-box" role="dialog">
 <button aria-label="Chiudi" class="flk-x" data-bloco="S18-B01" id="flk-x" type="button">×</button>
@@ -1074,7 +1083,6 @@
 <div class="flk-f" id="flk-fb">
 <label data-bloco="S18-B07" for="flk-birth">La tua data di nascita</label>
 <input autocomplete="off" id="flk-birth" inputmode="numeric" maxlength="10" name="hisBirthDate" placeholder="GG/MM/AAAA" type="text"/>
-<label class="flk-ck" data-bloco="S18-B08"><input id="flk-nodate" type="checkbox"/> Non conosco la data esatta</label>
 <span class="flk-e" data-bloco="S18-B09">Inserisci una data valida (GG/MM/AAAA).</span>
 </div>
 <div class="flk-f" id="flk-fe">
