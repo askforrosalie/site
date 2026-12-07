@@ -204,8 +204,8 @@
   },
   {
    "imagem": "IMG17",
-   "foto": "assets/it-depo-IMG17-v6.webp",
-   "alt": "Mano e tazzina di caffè su un tavolino di marmo",
+   "foto": "assets/it-depo-IMG17-v7.webp",
+   "alt": "Donna al ristorante con un pezzo di pizza in mano",
    "stelle": 5,
    "ids": {
     "badge": "S11-B19",
@@ -213,9 +213,9 @@
     "name": "S11-B21",
     "loc": "S11-B22"
    },
-   "foto_pubblicato": "assets/it-depo-IMG17-v6.webp",
-   "alt_pubblicato": "Mano e tazzina di caffè su un tavolino di marmo",
-   "_foto_origem": "v6-heygen/IMG17.webp"
+   "foto_pubblicato": "assets/it-depo-IMG17-v7.webp",
+   "alt_pubblicato": "Donna al ristorante con un pezzo di pizza in mano",
+   "_foto_origem": "v7-vini-restaurante (07/12/2026) — só a foto da Diana, texto e ordem iguais"
   },
   {
    "imagem": "IMG18",
