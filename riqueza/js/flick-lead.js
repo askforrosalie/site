@@ -131,7 +131,7 @@
   function checkoutUrl(base, data) {
     var url
     try { url = new URL(base, location.href) } catch (e) {
-      url = new URL('https://pay.hotmart.com/Y108812836C?checkoutMode=10')
+      url = new URL('https://pay.hotmart.com/Y108812836C?checkoutMode=10&countrycode=IT')
     }
     var page = new URLSearchParams(location.search)
     var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'src', 'sck', 'xcod']
@@ -224,7 +224,7 @@
     go.disabled = true
     go.textContent = LOADING
     var data = { hisName: name, hisBirthDate: birth, email: email, lang: LANG }
-    var fallback = checkoutUrl(href || (document.querySelector('a[href*="pay.hotmart"], a[href*="pay.cakto"]') || {}).href || 'https://pay.hotmart.com/Y108812836C?checkoutMode=10', data)
+    var fallback = checkoutUrl(href || (document.querySelector('a[href*="pay.hotmart"], a[href*="pay.cakto"]') || {}).href || 'https://pay.hotmart.com/Y108812836C?checkoutMode=10&countrycode=IT', data)
     var done = function (h) { window.location.href = h || fallback }
     if (window.FlickLead && typeof window.FlickLead.submit === 'function') {
       window.FlickLead.submit(data).then(done, function () { done(fallback) })
