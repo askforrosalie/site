@@ -1,0 +1,26 @@
+/* Carrossel MANUAL de depoimentos (só /it-claro-manual/ e /it-claro-manual-h/).
+   Sem esteira: scroll-snap, um card por vez, só anda com o dedo (ou bolinha/teclado).
+   Todos os cards com a altura do mais alto; nome e selo ancorados embaixo. */
+.uhh-tst-track.is-manual{
+  align-items:stretch;               /* mesma altura: a do card mais alto */
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:auto;
+  overscroll-behavior-x:contain;
+  padding:12px 0;                    /* card encosta nas bordas: snap em 0, primeiro card inteiro */
+  gap:14px;
+  -webkit-mask-image:none;mask-image:none;
+  outline:none;
+}
+.uhh-tst-track.is-manual .uhh-tst-card{
+  flex:0 0 100%;width:auto;max-width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+}
+.uhh-tst-track.is-manual .uhh-tst-body{flex:1 1 auto;align-items:stretch}
+.uhh-tst-track.is-manual .uhh-tst-content{display:flex;flex-direction:column}
+.uhh-tst-track.is-manual .uhh-tst-quote{margin-bottom:12px}
+.uhh-tst-track.is-manual .uhh-tst-name{margin-top:auto}
+.uhh-tst-track.is-manual .uhh-tst-photo{align-self:flex-start}
+.uhh-tst-track.is-manual + .uhh-tst-dots{margin-top:4px}
+.uhh-tst-track.is-manual + .uhh-tst-dots .uhh-tst-dot{cursor:pointer}
+.uhh-tst-track.is-manual:focus-visible{outline:2px solid #A67C2A;outline-offset:2px}
