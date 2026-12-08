@@ -9,7 +9,7 @@
  "carrossel": [
   {
    "imagem": "IMG02",
-   "foto": "assets/it-depo-IMG02-v6.webp",
+   "foto": "assets/it-depo-IMG02-v8.webp",
    "alt": "Foto del profilo",
    "stelle": 5,
    "ids": {
@@ -21,7 +21,7 @@
   },
   {
    "imagem": "IMG03",
-   "foto": "assets/it-depo-IMG03-v6.webp",
+   "foto": "assets/it-depo-IMG03-v8.webp",
    "alt": "Foto del profilo",
    "stelle": 5,
    "ids": {
